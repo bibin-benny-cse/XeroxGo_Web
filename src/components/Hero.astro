@@ -141,7 +141,8 @@ const HIGHLIGHTS = [
             style={`animation-delay: ${340 + index * 70}ms;`}
           >
             {item.countable ? (
-              <p class="hero-metric__value" aria-label="48 PPM">
+              <p class="hero-metric__value">
+                <span class="sr-only">48 PPM</span>
                 <span class="hero-metric__num" data-count-target="48" aria-hidden="true">48</span>
                 <span aria-hidden="true"> PPM</span>
               </p>

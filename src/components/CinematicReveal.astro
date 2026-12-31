@@ -220,7 +220,7 @@ const optimizedPoster = await getImage({
               computeScrollProgress();
             }
           },
-          { rootMargin: '800px 0px 800px 0px' },
+          { rootMargin: '250px 0px 250px 0px' },
         );
         io.observe(section);
       } else {
@@ -246,6 +246,17 @@ const optimizedPoster = await getImage({
         }
       });
     });
+
+    // Re-align hash target after reveal tracks expand on cross-page navigation
+    if (sections.length > 0 && window.location.hash) {
+      const targetId = window.location.hash.slice(1);
+      const target = targetId ? document.getElementById(targetId) : null;
+      if (target) {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        });
+      }
+    }
   };
 
   document.addEventListener('astro:before-swap', cleanupReveals);
