@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BUSINESS_CONFIG, formatInrRate } from '../config/business';
+---
+
+<BaseLayout
+  title="Pricing"
+  description="Simple, transparent A4 black-and-white printing rates for XeroxGo self-service printing kiosks."
+>
+  <section class="pricing-hero">
+    <div class="container stack-md">
+      <p class="eyebrow">Pricing</p>
+      <h1 class="display-title">Simple. Transparent. Affordable.</h1>
+      <p class="lead">
+        Professional black-and-white document printing with clear pricing and no unnecessary
+        complexity.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--compact" aria-label="Printing rates">
+    <div class="container stack-lg">
+      <div class="rate-showcase">
+        {
+          BUSINESS_CONFIG.printingRates.map((rate, index) => (
+            <article class:list={['rate-block', { 'rate-block--dark': index === 1 }]}>
+              <p class="eyebrow rate-block__eyebrow">{rate.sides} printing</p>
+              <p class="rate-block__figure">
+                <span class="rate-block__amount">{formatInrRate(rate.amountInr)}</span>
+                <span class="rate-block__unit">{rate.unit}</span>
+              </p>
+              <p class="rate-block__desc">{rate.description}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="pricing-cta">
+        <a
+          href={BUSINESS_CONFIG.printPortalUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-pill btn-pill--accent"
+        >
+          <span>Start printing</span>
+          <span class="btn-pill__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface-primary section--bordered" aria-label="Pricing policies and details">
+    <div class="container--narrow pricing-details">
+      <div class="pricing-detail">
+        <h2 class="pricing-detail__title">How printing charges are calculated</h2>
+        <p class="prose-muted">
+          The printing cost is determined by the selected documents, page selection, number of
+          copies, printing sides and applicable printing preferences.
+        </p>
+        <p class="prose-muted">
+          Customers can review their estimated printing charges before placing an order. The
+          final payable amount is displayed on the XeroxGo kiosk before completing payment.
+        </p>
+      </div>
+
+      <div class="pricing-detail">
+        <h2 class="pricing-detail__title">Payment</h2>
+        <p class="prose-muted">
+          Payments are completed digitally through {BUSINESS_CONFIG.payments.method} using{' '}
+          {BUSINESS_CONFIG.payments.provider} at the physical XeroxGo kiosk. Printing begins
+          only after successful payment verification.
+        </p>
+      </div>
+
+      <div class="pricing-detail">
+        <h2 class="pricing-detail__title">Service delivery</h2>
+        <p class="prose-muted">
+          Printed documents are collected directly from the selected XeroxGo kiosk. Physical
+          shipping or home delivery is not provided.
+        </p>
+        <p class="prose-muted">
+          Actual printing time depends on document size, print settings and machine
+          availability.
+        </p>
+      </div>
+
+      <div class="pricing-detail">
+        <h2 class="pricing-detail__title">Refunds</h2>
+        <p class="prose-muted">
+          Failed printing orders, duplicate payments and eligible cancellations are handled
+          according to our{' '}
+          <a href="/refunds" class="inline-link">Cancellation and Refund Policy</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pricing-hero {
+    padding-top: clamp(3rem, 2rem + 4vw, 5.25rem);
+    padding-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    background-color: var(--color-bg-page);
+  }
+
+  .rate-showcase {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 720px) {
+    .rate-showcase {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .rate-block {
+    border-radius: var(--radius-xl);
+    padding: clamp(2.25rem, 1.75rem + 2vw, 3.25rem) clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .rate-block--dark {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-inverse);
+  }
+
+  .rate-block__eyebrow {
+    color: var(--color-accent);
+  }
+
+  .rate-block--dark .rate-block__eyebrow {
+    color: var(--color-accent-on-dark);
+  }
+
+  .rate-block__figure {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rate-block__amount {
+    font-size: clamp(3.5rem, 2.8rem + 3vw, 5rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .rate-block__unit {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+  }
+
+  .rate-block--dark .rate-block__unit {
+    color: var(--color-text-inverse-muted);
+  }
+
+  .rate-block__desc {
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+    max-width: 34ch;
+  }
+
+  .rate-block--dark .rate-block__desc {
+    color: var(--color-text-inverse-muted);
+  }
+
+  .pricing-cta {
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  .pricing-details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pricing-detail {
+    padding-block: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .pricing-detail + .pricing-detail {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .pricing-detail__title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  .inline-link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .inline-link:hover {
+    color: var(--color-accent-hover);
+  }
+</style>

@@ -1,0 +1,301 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { POLICY_LINKS, getEffectiveDateLabel } from '../config/business';
+
+export interface TocItem {
+  readonly id: string;
+  readonly label: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  toc: readonly TocItem[];
+}
+
+const { title, description, toc } = Astro.props;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const effectiveDate = getEffectiveDateLabel();
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="policy-page">
+    <header class="policy-header">
+      <div class="policy-header__inner">
+        <p class="eyebrow">Legal</p>
+        <h1 class="policy-title">{title}</h1>
+        <p class="policy-effective">
+          <strong>Effective date:</strong> {effectiveDate}
+        </p>
+      </div>
+    </header>
+
+    <div class="policy-shell">
+      <aside class="policy-toc" aria-label="Table of contents">
+        <p class="policy-toc__heading">Contents</p>
+        <nav>
+          <ol class="policy-toc__list">
+            {
+              toc.map((item) => (
+                <li>
+                  <a href={`#${item.id}`} class="policy-toc__link">
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="policy-content">
+        <slot />
+
+        <nav class="policy-related" aria-label="Related legal policies">
+          <p class="policy-related__heading">Related policies</p>
+          <ul class="policy-related__list">
+            {
+              POLICY_LINKS.filter((link) => link.href !== currentPath).map((link) => (
+                <li>
+                  <a href={link.href} class="policy-related__link">
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a href="/contact" class="policy-related__link">
+                Contact Us
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .policy-page {
+    background-color: var(--color-bg-primary);
+    padding-bottom: clamp(4rem, 3rem + 4vw, 6rem);
+  }
+
+  .policy-header {
+    background-color: var(--color-bg-page);
+    border-bottom: 1px solid var(--color-border-subtle);
+    padding-top: clamp(3rem, 2.25rem + 3vw, 4.75rem);
+    padding-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  .policy-header__inner {
+    width: min(100% - (var(--gutter-inline) * 2), 1120px);
+    margin-inline: auto;
+  }
+
+  .policy-title {
+    margin-top: 0.625rem;
+    font-size: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.08;
+    letter-spacing: -0.032em;
+    color: var(--color-text-primary);
+  }
+
+  .policy-effective {
+    margin-top: 0.875rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .policy-effective strong {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+
+  .policy-shell {
+    width: min(100% - (var(--gutter-inline) * 2), 1120px);
+    margin-inline: auto;
+    padding-top: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  @media (min-width: 960px) {
+    .policy-shell {
+      grid-template-columns: 230px minmax(0, 840px);
+      gap: 3.5rem;
+      align-items: start;
+    }
+  }
+
+  /* Table of Contents */
+  .policy-toc {
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  @media (min-width: 960px) {
+    .policy-toc {
+      position: sticky;
+      top: calc(var(--header-height) + 2.25rem);
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+  }
+
+  .policy-toc__heading {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.75rem;
+  }
+
+  .policy-toc__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 0.35rem 1rem;
+  }
+
+  @media (min-width: 960px) {
+    .policy-toc__list {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+  }
+
+  .policy-toc__link {
+    display: inline-block;
+    padding-block: 0.2rem;
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    color: var(--color-text-secondary);
+    transition: var(--transition-color);
+  }
+
+  .policy-toc__link:hover {
+    color: var(--color-accent);
+  }
+
+  /* Policy Body Typography (scoped global styles for slotted HTML) */
+  .policy-content {
+    max-width: 840px;
+    font-size: var(--text-base);
+    line-height: 1.68;
+    color: var(--color-text-primary);
+  }
+
+  .policy-content :global(.policy-intro) {
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    color: var(--color-text-secondary);
+    line-height: 1.62;
+  }
+
+  .policy-content :global(.policy-intro + .policy-intro) {
+    margin-top: 0.875rem;
+  }
+
+  .policy-content :global(section) {
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-border-subtle);
+    scroll-margin-top: calc(var(--header-height) + 2.5rem);
+  }
+
+  .policy-content :global(h2) {
+    font-size: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .policy-content :global(h3) {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-top: 1.125rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .policy-content :global(p) {
+    color: var(--color-text-secondary);
+    margin-top: 0.75rem;
+  }
+
+  .policy-content :global(h2 + p),
+  .policy-content :global(h3 + p) {
+    margin-top: 0;
+  }
+
+  .policy-content :global(ul) {
+    margin-top: 0.75rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+    display: grid;
+    gap: 0.45rem;
+    color: var(--color-text-secondary);
+  }
+
+  .policy-content :global(a) {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+
+  .policy-content :global(a:hover) {
+    color: var(--color-accent-hover);
+  }
+
+  .policy-content :global(.policy-contact-list) {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 0.5rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .policy-content :global(.policy-contact-list strong) {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  /* Related Policy Links */
+  .policy-related {
+    margin-top: 3rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-border-default);
+  }
+
+  .policy-related__heading {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.75rem;
+  }
+
+  .policy-related__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem 1.5rem;
+  }
+
+  .policy-related__link {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .policy-related__link:hover {
+    color: var(--color-accent-hover);
+  }
+</style>

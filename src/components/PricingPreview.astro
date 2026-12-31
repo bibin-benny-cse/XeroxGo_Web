@@ -1,0 +1,124 @@
+---
+import { BUSINESS_CONFIG, formatInrRate } from '../config/business';
+---
+
+<section class="pricing-preview" aria-labelledby="pricing-preview-heading">
+  <div class="container">
+    <h2 id="pricing-preview-heading" class="section-title" data-reveal>
+      Transparent pricing. <span class="section-title__dim">Pay only for what you print.</span>
+    </h2>
+
+    <div class="pricing-preview__grid" data-reveal>
+      {
+        BUSINESS_CONFIG.printingRates.map((rate, index) => (
+          <article
+            class:list={['rate-card', { 'rate-card--dark': index === 1 }]}
+          >
+            <p class="eyebrow rate-card__eyebrow">
+              {rate.paperSize} &middot; {rate.colourMode}
+            </p>
+            <p class="rate-card__value">
+              <span class="rate-card__amount">{formatInrRate(rate.amountInr)}</span>
+              <span class="rate-card__unit">{rate.unit}</span>
+            </p>
+            <h3 class="rate-card__title">{rate.sides}</h3>
+            <p class="rate-card__desc">{rate.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .pricing-preview {
+    padding-top: var(--section-space-md);
+  }
+
+  .pricing-preview__grid {
+    margin-top: 1.75rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.125rem;
+  }
+
+  .rate-card {
+    border-radius: var(--radius-xl);
+    padding: clamp(2rem, 1.5rem + 2vw, 2.75rem) clamp(1.5rem, 1.25rem + 1.5vw, 2.5rem);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    transition:
+      transform var(--duration-base) var(--ease-out-expo),
+      box-shadow var(--duration-base) var(--ease-out-expo);
+  }
+
+  .rate-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .rate-card--dark {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-inverse);
+  }
+
+  .rate-card__eyebrow {
+    color: var(--color-accent);
+  }
+
+  .rate-card--dark .rate-card__eyebrow {
+    color: var(--color-accent-on-dark);
+  }
+
+  .rate-card__value {
+    margin-top: 1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rate-card__amount {
+    font-size: clamp(2.75rem, 2.2rem + 2.5vw, 4rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .rate-card__unit {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+  }
+
+  .rate-card--dark .rate-card__unit {
+    color: var(--color-text-inverse-muted);
+  }
+
+  .rate-card__title {
+    margin-top: 1.25rem;
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.025em;
+  }
+
+  .rate-card__desc {
+    margin-top: 0.5rem;
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+    max-width: 34ch;
+  }
+
+  .rate-card--dark .rate-card__desc {
+    color: var(--color-text-inverse-muted);
+  }
+
+  @media (min-width: 720px) {
+    .pricing-preview__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

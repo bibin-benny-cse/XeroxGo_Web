@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you were looking for could not be found on the XeroxGo website."
+>
+  <section class="not-found">
+    <div class="container--narrow not-found__inner">
+      <p class="eyebrow">404</p>
+      <h1 class="display-title">Page not found.</h1>
+      <p class="lead">
+        The link you followed may be outdated or the page may have moved.
+      </p>
+      <div class="not-found__actions">
+        <a href="/" class="btn-pill btn-pill--accent">
+          <span>Return home</span>
+          <span class="btn-pill__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="/contact" class="chevron-link">
+          <span>Contact support</span>
+          <svg
+            class="chevron-link__icon"
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 3.5L10.5 8L6 12.5"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(5rem, 4rem + 5vw, 8.5rem);
+    text-align: center;
+  }
+
+  .not-found__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.125rem;
+  }
+
+  .not-found__actions {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 520px) {
+    .not-found__actions {
+      flex-direction: row;
+      gap: 1.5rem;
+    }
+  }
+</style>

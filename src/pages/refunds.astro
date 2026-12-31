@@ -1,0 +1,182 @@
+---
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+import type { TocItem } from '../layouts/PolicyLayout.astro';
+import { BUSINESS_CONFIG } from '../config/business';
+
+const toc: readonly TocItem[] = [
+  { id: 'cancellation-before-payment', label: '1. Cancellation before payment' },
+  { id: 'cancellation-after-payment', label: '2. Cancellation after payment' },
+  { id: 'complete-failure', label: '3. Complete printing failure' },
+  { id: 'partial-failure', label: '4. Partial printing failure' },
+  { id: 'defective-printing', label: '5. Defective printing' },
+  { id: 'duplicate-payments', label: '6. Duplicate payments' },
+  { id: 'incorrect-selections', label: '7. Incorrect customer selections' },
+  { id: 'failed-pending-payments', label: '8. Failed or pending payments' },
+  { id: 'automatic-refunds', label: '9. Automatic refund processing' },
+  { id: 'credit-timeline', label: '10. Refund credit timeline' },
+  { id: 'refund-assistance', label: '11. Refund assistance' },
+  { id: 'contact', label: '12. Contact' },
+];
+---
+
+<PolicyLayout
+  title="Cancellation and Refund Policy"
+  description="Cancellation eligibility, printing failures, duplicate payments and refund processing terms for XeroxGo."
+  toc={toc}
+>
+  <p class="policy-intro">
+    XeroxGo aims to provide a reliable self-service printing experience. This policy
+    describes cancellation eligibility, printing failures and refund processing.
+  </p>
+
+  <section id="cancellation-before-payment">
+    <h2>1. Cancellation before payment</h2>
+    <p>Customers may cancel an unpaid print order without incurring printing charges.</p>
+    <p>
+      Unpaid orders that expire are automatically cancelled according to the applicable order
+      validity period.
+    </p>
+  </section>
+
+  <section id="cancellation-after-payment">
+    <h2>2. Cancellation after payment</h2>
+    <p>Printing normally begins automatically after successful payment verification.</p>
+    <p>Cancellation after payment may be possible if printing has not commenced.</p>
+    <p>
+      Once printing has commenced, cancellation may no longer be possible, subject to the
+      customer&apos;s applicable legal rights.
+    </p>
+  </section>
+
+  <section id="complete-failure">
+    <h2>3. Complete printing failure</h2>
+    <p>
+      If payment is successfully received but printing fails due to a XeroxGo hardware,
+      software or service issue, the customer is eligible for a full refund or an appropriate
+      replacement print service.
+    </p>
+  </section>
+
+  <section id="partial-failure">
+    <h2>4. Partial printing failure</h2>
+    <p>
+      If only part of a paid order is successfully printed due to a XeroxGo service failure,
+      the customer is eligible for an appropriate partial refund or replacement printing for
+      the affected portion.
+    </p>
+    <p>
+      The refund calculation will reflect the undelivered or defective portion of the paid
+      order.
+    </p>
+  </section>
+
+  <section id="defective-printing">
+    <h2>5. Defective printing</h2>
+    <p>
+      Printing defects attributable to the XeroxGo machine or its systems are eligible for an
+      appropriate refund or replacement printing.
+    </p>
+  </section>
+
+  <section id="duplicate-payments">
+    <h2>6. Duplicate payments</h2>
+    <p>
+      Verified duplicate payments associated with the same print order are eligible for a
+      refund of the excess amount.
+    </p>
+  </section>
+
+  <section id="incorrect-selections">
+    <h2>7. Incorrect customer selections</h2>
+    <p>
+      Refunds are generally not applicable when an order has been printed correctly according
+      to the documents and printing settings confirmed by the customer.
+    </p>
+    <p>
+      This does not affect statutory consumer rights or remedies for defective services.
+    </p>
+  </section>
+
+  <section id="failed-pending-payments">
+    <h2>8. Failed or pending payments</h2>
+    <p>
+      If an amount is debited but payment confirmation is not received, the transaction must be
+      reconciled with the payment provider.
+    </p>
+    <p>
+      Where payment has not been successfully captured, reversal of the deducted amount may
+      depend on the payment provider and the customer&apos;s bank.
+    </p>
+    <p>
+      Customers should avoid making repeated payments while a transaction remains unresolved.
+    </p>
+  </section>
+
+  <section id="automatic-refunds">
+    <h2>9. Automatic refund processing</h2>
+    <p>
+      XeroxGo is designed to automatically initiate eligible refunds when its systems detect
+      and verify qualifying printing failures.
+    </p>
+    <p>
+      Cases that cannot be resolved automatically may require manual review by customer
+      support.
+    </p>
+    <p>
+      Approved refunds will be initiated within{' '}
+      {BUSINESS_CONFIG.policyCommitments.proposedRefundInitiationBusinessDays} business days
+      following verification of eligibility.
+    </p>
+  </section>
+
+  <section id="credit-timeline">
+    <h2>10. Refund credit timeline</h2>
+    <p>
+      Refunds are returned to the original payment method through the applicable payment
+      processing system.
+    </p>
+    <p>
+      The time required for the amount to appear in the customer&apos;s account depends on{' '}
+      {BUSINESS_CONFIG.payments.provider}, the payment method and the customer&apos;s financial
+      institution.
+    </p>
+    <p>
+      Normal refunds may take approximately five to seven business days after initiation, and
+      processing times may vary.
+    </p>
+  </section>
+
+  <section id="refund-assistance">
+    <h2>11. Refund assistance</h2>
+    <p>
+      Customers requiring refund assistance may contact XeroxGo using the published customer
+      support information.
+    </p>
+    <p>
+      Please provide the order reference, applicable payment reference, kiosk location,
+      transaction date and details of the issue.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>12. Contact</h2>
+    <ul class="policy-contact-list">
+      <li>
+        <strong>Email:</strong>{' '}
+        <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`}>{BUSINESS_CONFIG.supportEmail}</a>
+      </li>
+      <li>
+        <strong>Phone:</strong>{' '}
+        <a href={BUSINESS_CONFIG.supportPhoneHref}>{BUSINESS_CONFIG.supportPhone}</a>
+      </li>
+      <li>
+        <strong>Business operator:</strong> {BUSINESS_CONFIG.legalMerchantName}, Sole Proprietor
+        of {BUSINESS_CONFIG.brandName}.
+      </li>
+    </ul>
+    <p>
+      Nothing in this policy excludes or limits remedies available under applicable consumer
+      protection laws.
+    </p>
+  </section>
+</PolicyLayout>

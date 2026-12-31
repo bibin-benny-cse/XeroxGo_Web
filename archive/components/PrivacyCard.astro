@@ -1,0 +1,86 @@
+---
+import { BUSINESS_CONFIG } from '../config/business';
+
+const BARS = ['100%', '78%', '92%', '64%', '86%', '70%', '96%', '58%', '82%', '74%'] as const;
+---
+
+<section class="privacy-sec" aria-labelledby="privacy-heading">
+  <div class="container">
+    <div class="privacy-card" data-reveal>
+      <p class="eyebrow privacy-card__eyebrow">Privacy</p>
+      <h2 id="privacy-heading" class="privacy-card__title">
+        Printed.<br />Then deleted.
+      </h2>
+      <p class="privacy-card__text">
+        {BUSINESS_CONFIG.privacyAssurances.join(' ')}
+      </p>
+      <div class="privacy-shred" aria-hidden="true">
+        {BARS.map((height, i) => <i style={`--bar-h: ${height}; --bar-i: ${i};`} />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .privacy-sec {
+    padding-top: var(--section-space-md);
+  }
+
+  .privacy-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-inverse);
+    padding: clamp(2.75rem, 2rem + 3vw, 4.5rem) clamp(1.75rem, 1.25rem + 3vw, 4rem);
+  }
+
+  .privacy-card__eyebrow {
+    color: var(--color-accent-on-dark);
+  }
+
+  .privacy-card__title {
+    margin-top: 0.625rem;
+    font-size: clamp(2.5rem, 1.85rem + 3vw, 4rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.03;
+    letter-spacing: -0.04em;
+  }
+
+  .privacy-card__text {
+    margin-top: 1.125rem;
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.55;
+    color: var(--color-text-inverse-muted);
+    max-width: 38ch;
+  }
+
+  .privacy-shred {
+    margin-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+    display: flex;
+    align-items: flex-end;
+    gap: 0.4375rem;
+    height: 4.5rem;
+  }
+
+  .privacy-shred i {
+    flex: 1;
+    height: var(--bar-h);
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(180deg, rgba(77, 160, 255, 0.35), rgba(28, 28, 30, 0.95));
+    transform-origin: bottom;
+    transform: scaleY(0.18);
+    transition: transform 0.8s var(--ease-out-expo) calc(var(--bar-i) * 40ms);
+  }
+
+  .privacy-card.is-visible .privacy-shred i {
+    transform: scaleY(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .privacy-shred i {
+      transform: scaleY(1);
+      transition: none;
+    }
+  }
+</style>

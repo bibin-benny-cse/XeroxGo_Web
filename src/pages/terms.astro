@@ -1,0 +1,226 @@
+---
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+import type { TocItem } from '../layouts/PolicyLayout.astro';
+import { BUSINESS_CONFIG } from '../config/business';
+
+const toc: readonly TocItem[] = [
+  { id: 'service-description', label: '1. Service description' },
+  { id: 'customer-responsibilities', label: '2. Customer responsibilities' },
+  { id: 'document-preparation', label: '3. Document preparation' },
+  { id: 'print-tokens', label: '4. Print tokens' },
+  { id: 'pricing', label: '5. Pricing' },
+  { id: 'payments', label: '6. Payments' },
+  { id: 'service-delivery', label: '7. Service delivery' },
+  { id: 'cancellations-refunds', label: '8. Cancellations and refunds' },
+  { id: 'service-availability', label: '9. Service availability' },
+  { id: 'intellectual-property', label: '10. Intellectual property' },
+  { id: 'privacy', label: '11. Privacy' },
+  { id: 'service-issues', label: '12. Service issues' },
+  { id: 'changes', label: '13. Changes to these terms' },
+  { id: 'governing-law', label: '14. Governing law' },
+  { id: 'contact', label: '15. Contact' },
+];
+---
+
+<PolicyLayout
+  title="Terms and Conditions"
+  description="Terms and Conditions governing the use of XeroxGo websites, applications and self-service printing services."
+  toc={toc}
+>
+  <p class="policy-intro">
+    These Terms and Conditions govern the use of XeroxGo websites, applications and
+    self-service printing services operated by {BUSINESS_CONFIG.legalMerchantName} under the{' '}
+    {BUSINESS_CONFIG.brandName} brand.
+  </p>
+
+  <section id="service-description">
+    <h2>1. Service description</h2>
+    <p>
+      XeroxGo provides automated document printing through self-service printing vending
+      machines.
+    </p>
+    <p>
+      Customers may upload supported documents, configure printing preferences, review
+      estimated charges, obtain a unique print token and complete payment at a XeroxGo kiosk.
+    </p>
+  </section>
+
+  <section id="customer-responsibilities">
+    <h2>2. Customer responsibilities</h2>
+    <p>
+      Customers are responsible for ensuring that uploaded documents are intended for printing
+      and that they possess the necessary rights or permissions to reproduce the material.
+    </p>
+    <p>
+      The service must not be used for unlawful activities, unauthorised reproduction,
+      fraudulent transactions or interference with XeroxGo equipment and software.
+    </p>
+  </section>
+
+  <section id="document-preparation">
+    <h2>3. Document preparation</h2>
+    <p>
+      Customers are responsible for reviewing their uploaded documents, page selections, copies
+      and other printing preferences before confirming an order.
+    </p>
+    <p>
+      Office documents and other supported files may be converted into print-ready formats.
+      Customers should verify the available document preview before proceeding.
+    </p>
+  </section>
+
+  <section id="print-tokens">
+    <h2>4. Print tokens</h2>
+    <p>A print token identifies the associated printing order.</p>
+    <p>
+      Customers should keep their tokens confidential and avoid sharing them with unauthorised
+      persons.
+    </p>
+    <p>
+      Tokens are subject to the order validity and expiry conditions implemented by XeroxGo and
+      communicated to the customer.
+    </p>
+  </section>
+
+  <section id="pricing">
+    <h2>5. Pricing</h2>
+    <p>
+      Printing charges are calculated according to the selected printing preferences. Refer to
+      our <a href="/pricing">Pricing page</a> for current A4 black-and-white rates.
+    </p>
+    <p>
+      The final payable amount is displayed before payment completion at the physical kiosk.
+    </p>
+    <p>
+      Any applicable charges or taxes are disclosed before the customer confirms payment.
+    </p>
+  </section>
+
+  <section id="payments">
+    <h2>6. Payments</h2>
+    <p>
+      Payments are processed digitally using {BUSINESS_CONFIG.payments.provider} and its
+      associated payment infrastructure.
+    </p>
+    <p>Printing is authorised only after the system verifies successful payment.</p>
+    <p>
+      XeroxGo does not require customers to disclose confidential banking credentials.
+    </p>
+  </section>
+
+  <section id="service-delivery">
+    <h2>7. Service delivery</h2>
+    <p>
+      Printed documents are made available through the paper outlet of the selected XeroxGo
+      kiosk.
+    </p>
+    <p>
+      Printing normally begins after successful payment verification, subject to machine
+      availability and technical conditions.
+    </p>
+    <p>
+      XeroxGo does not provide shipping or home delivery under its self-service kiosk model.
+    </p>
+  </section>
+
+  <section id="cancellations-refunds">
+    <h2>8. Cancellations and refunds</h2>
+    <p>
+      Unpaid order cancellation, failed printing, duplicate payments and other refund requests
+      are governed by the{' '}
+      <a href="/refunds">Cancellation and Refund Policy</a>.
+    </p>
+    <p>
+      Nothing in these Terms and Conditions restricts rights or remedies available to consumers
+      under applicable law.
+    </p>
+  </section>
+
+  <section id="service-availability">
+    <h2>9. Service availability</h2>
+    <p>
+      Service availability may depend on the installation location, operating hours, electricity
+      supply, network connectivity, equipment condition and availability of printing
+      consumables.
+    </p>
+    <p>
+      XeroxGo may temporarily suspend services for maintenance, technical issues or safety
+      reasons.
+    </p>
+  </section>
+
+  <section id="intellectual-property">
+    <h2>10. Intellectual property</h2>
+    <p>
+      The XeroxGo branding, website, software and original product designs are owned by or
+      licensed to their respective rights holders.
+    </p>
+    <p>Customers retain their existing rights over documents uploaded for printing.</p>
+    <p>
+      Uploading a document authorises XeroxGo to process it only for providing the requested
+      service and related authorised purposes.
+    </p>
+  </section>
+
+  <section id="privacy">
+    <h2>11. Privacy</h2>
+    <p>
+      Customer documents and personal information are handled in accordance with the{' '}
+      <a href="/privacy">XeroxGo Privacy Policy</a>.
+    </p>
+  </section>
+
+  <section id="service-issues">
+    <h2>12. Service issues</h2>
+    <p>
+      Customers experiencing payment or printing failures should contact XeroxGo with the
+      applicable order and transaction references.
+    </p>
+    <p>
+      XeroxGo will assess the issue and provide an appropriate remedy according to its policies
+      and applicable consumer protection requirements.
+    </p>
+  </section>
+
+  <section id="changes">
+    <h2>13. Changes to these terms</h2>
+    <p>
+      XeroxGo may update these Terms and Conditions when its services or legal obligations
+      change.
+    </p>
+    <p>
+      Revised terms will be published on the business website. Changes will not
+      retrospectively reduce rights arising from completed transactions.
+    </p>
+  </section>
+
+  <section id="governing-law">
+    <h2>14. Governing law</h2>
+    <p>These Terms and Conditions are governed by the applicable laws of India.</p>
+    <p>
+      Customers retain access to competent consumer grievance and dispute resolution mechanisms
+      under applicable law.
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>15. Contact</h2>
+    <ul class="policy-contact-list">
+      <li>
+        <strong>Service operator:</strong> {BUSINESS_CONFIG.legalMerchantName}, Sole Proprietor,
+        trading as {BUSINESS_CONFIG.brandName}.
+      </li>
+      <li>
+        <strong>Business location:</strong> {BUSINESS_CONFIG.businessLocation}.
+      </li>
+      <li>
+        <strong>Email:</strong>{' '}
+        <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`}>{BUSINESS_CONFIG.supportEmail}</a>
+      </li>
+      <li>
+        <strong>Phone:</strong>{' '}
+        <a href={BUSINESS_CONFIG.supportPhoneHref}>{BUSINESS_CONFIG.supportPhone}</a>
+      </li>
+    </ul>
+  </section>
+</PolicyLayout>

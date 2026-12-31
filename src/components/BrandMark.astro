@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import logoMark from '../assets/branding/xeroxgo-logo-mark.png';
+import { BUSINESS_CONFIG } from '../config/business';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<span class:list={['brand-mark', { 'brand-mark--compact': compact }]}>
+  <Image
+    src={logoMark}
+    alt=""
+    width={154}
+    height={80}
+    densities={[1, 2]}
+    class="brand-mark__icon"
+    loading="eager"
+    decoding="async"
+    aria-hidden="true"
+  />
+  <span class="brand-mark__wordmark">{BUSINESS_CONFIG.brandName}</span>
+</span>
+
+<style>
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-primary);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .brand-mark__icon {
+    width: auto;
+    height: 1.25rem;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  .brand-mark__wordmark {
+    font-size: 1.0625rem;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.025em;
+  }
+
+  .brand-mark--compact .brand-mark__icon {
+    height: 1.0625rem;
+  }
+
+  .brand-mark--compact .brand-mark__wordmark {
+    font-size: 0.9375rem;
+  }
+</style>

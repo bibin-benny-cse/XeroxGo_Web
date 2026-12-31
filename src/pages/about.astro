@@ -1,0 +1,257 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import kioskCutout from '../assets/images/xeroxgo-kiosk-cutout.png';
+import { BUSINESS_CONFIG } from '../config/business';
+---
+
+<BaseLayout
+  title="About Us"
+  description="About XeroxGo, a student-led automated self-service printing startup from Kannur, Kerala."
+>
+  <section class="about-hero">
+    <div class="container about-hero__grid">
+      <div class="about-hero__copy">
+        <p class="eyebrow">About XeroxGo</p>
+        <h1 class="display-title">Printing, reimagined.</h1>
+        <p class="lead">
+          XeroxGo is a student-led technology startup from Kerala developing automated
+          self-service printing solutions designed to make everyday document printing simpler,
+          faster and more accessible.
+        </p>
+        <p class="prose-muted">
+          Our printing vending machine brings document uploading, customisable printing
+          preferences, digital payments and automatic printing together in a convenient
+          self-service experience.
+        </p>
+        <p class="prose-muted">
+          Customers can prepare their documents using a smartphone, receive a unique print
+          token, complete payment at the XeroxGo kiosk and collect their printed documents.
+        </p>
+      </div>
+
+      <figure class="about-hero__media">
+        <Image
+          src={kioskCutout}
+          alt="XeroxGo automated self-service printing vending machine"
+          widths={[360, 520, 730]}
+          sizes="(max-width: 899px) 72vw, 360px"
+          quality={88}
+          loading="eager"
+          decoding="async"
+          class="about-hero__img"
+        />
+        <span class="about-hero__shadow" aria-hidden="true"></span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--surface-primary section--bordered" aria-label="Mission and vision">
+    <div class="container mv-grid">
+      <div class="mv-block">
+        <p class="eyebrow">Our mission</p>
+        <p class="mv-text">
+          To simplify everyday printing through accessible, affordable and reliable
+          self-service technology.
+        </p>
+      </div>
+
+      <div class="mv-block">
+        <p class="eyebrow">Our vision</p>
+        <p class="mv-text">
+          To make convenient automated printing available across educational institutions,
+          workplaces and public spaces.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered" aria-labelledby="different-heading">
+    <div class="container stack-lg">
+      <h2 id="different-heading" class="section-title">What makes XeroxGo different</h2>
+      <ul class="feature-list">
+        {
+          BUSINESS_CONFIG.customerFeatures.map((feature) => (
+            <li class="feature-list__item">{feature}.</li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--surface-primary section--bordered" aria-labelledby="kerala-heading">
+    <div class="container--narrow stack-md">
+      <p class="eyebrow">Built in Kerala</p>
+      <h2 id="kerala-heading" class="section-title">Student-led innovation from Kannur.</h2>
+      <p class="prose-muted">
+        XeroxGo represents student-led innovation and entrepreneurship, developed to address
+        practical challenges associated with everyday document printing.
+      </p>
+      <p class="prose-muted">
+        Our initial kiosk location is {BUSINESS_CONFIG.kioskLocation.shortLabel}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--bordered" aria-labelledby="biz-info-heading">
+    <div class="container--narrow stack-md">
+      <h2 id="biz-info-heading" class="section-title">Business information</h2>
+      <dl class="info-list">
+        <div class="info-list__row">
+          <dt>Business name</dt>
+          <dd>{BUSINESS_CONFIG.brandName}</dd>
+        </div>
+        <div class="info-list__row">
+          <dt>Proprietor</dt>
+          <dd>{BUSINESS_CONFIG.legalMerchantName}</dd>
+        </div>
+        <div class="info-list__row">
+          <dt>Business constitution</dt>
+          <dd>{BUSINESS_CONFIG.businessConstitution}</dd>
+        </div>
+        <div class="info-list__row">
+          <dt>Business location</dt>
+          <dd>{BUSINESS_CONFIG.businessLocation}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    padding-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+    padding-bottom: clamp(3rem, 2rem + 4vw, 5rem);
+    background-color: var(--color-bg-page);
+  }
+
+  .about-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .about-hero__grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+      gap: 4rem;
+    }
+  }
+
+  .about-hero__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+  }
+
+  .about-hero__media {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-inline: auto;
+    width: min(72vw, 22rem);
+  }
+
+  .about-hero__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 730 / 1368;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+  }
+
+  .about-hero__shadow {
+    width: 82%;
+    height: 18px;
+    margin-top: -10px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(17, 20, 26, 0.22) 0%, transparent 74%);
+    filter: blur(5px);
+    position: relative;
+    z-index: 1;
+  }
+
+  .mv-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .mv-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4rem;
+    }
+  }
+
+  .mv-block {
+    padding-left: 1.125rem;
+    border-left: 2px solid var(--color-brand-blue);
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .mv-text {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.32;
+    letter-spacing: -0.022em;
+    color: var(--color-text-primary);
+  }
+
+  .feature-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.875rem 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .feature-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .feature-list__item {
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+  }
+
+  .info-list {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .info-list__row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  @media (min-width: 560px) {
+    .info-list__row {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 2rem;
+    }
+  }
+
+  .info-list__row dt {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .info-list__row dd {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+  }
+</style>

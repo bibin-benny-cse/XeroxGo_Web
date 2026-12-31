@@ -1,0 +1,825 @@
+---
+import { Image } from 'astro:assets';
+import kioskCutout from '../assets/images/xeroxgo-kiosk-cutout.png';
+import { BUSINESS_CONFIG, formatInrRate } from '../config/business';
+
+const portalUrl = BUSINESS_CONFIG.printPortalUrl;
+const portalHost = new URL(portalUrl).host;
+const singleRate = BUSINESS_CONFIG.printingRates[0];
+
+const STEPS = [
+  {
+    step: 1,
+    group: 'phone',
+    title: 'Upload documents',
+    description: 'Scan the kiosk QR code and upload your files.',
+    visual: 'phone-upload',
+  },
+  {
+    step: 2,
+    group: 'phone',
+    title: 'Customise prints',
+    description: 'Preview your documents and choose printing preferences.',
+    visual: 'phone-customise',
+  },
+  {
+    step: 3,
+    group: 'phone',
+    title: 'Get your token',
+    description: 'Review your order and receive your unique print token.',
+    visual: 'phone-token',
+  },
+  {
+    step: 4,
+    group: 'kiosk',
+    title: 'Enter token & pay',
+    description: 'Enter your token at the kiosk and pay via UPI.',
+    visual: 'kiosk-pay',
+  },
+  {
+    step: 5,
+    group: 'kiosk',
+    title: 'Collect your prints',
+    description: 'Collect your documents after payment verification.',
+    visual: 'kiosk-collect',
+  },
+] as const;
+---
+
+<section id="how-it-works" class="journey" aria-labelledby="journey-heading">
+  <div class="journey__container">
+    <header class="journey__header" data-reveal>
+      <h2 id="journey-heading" class="journey__title">From your phone to paper.</h2>
+      <p class="journey__subtitle">Five simple steps to get your documents printed.</p>
+    </header>
+
+    <!-- Subtle desktop stage labels distinguishing phone vs kiosk -->
+    <div class="journey__groups" aria-hidden="true" data-reveal>
+      <span class="journey__group journey__group--phone">On your phone</span>
+      <span class="journey__group journey__group--kiosk">At the kiosk</span>
+    </div>
+
+    <ol class="journey__steps">
+      {
+        STEPS.map((item, index) => (
+          <li
+            class:list={['journey-step', `journey-step--${item.group}`]}
+            data-reveal
+            data-step={item.step}
+            style={`--stagger-i: ${index};`}
+          >
+            <!-- Visual zone (uniform height across all 3 phones + 2 kiosks) -->
+            <div class="journey-step__visual" aria-hidden="true">
+              {item.visual === 'phone-upload' && (
+                <div class="phone-frame">
+                  <span class="phone-frame__notch"></span>
+                  <div class="phone-screen">
+                    <span class="ps-brand">XeroxGo</span>
+                    <div class="ps-drop">
+                      <span class="ps-plus">+</span>
+                      <span>Upload files</span>
+                    </div>
+                    <div class="ps-file">
+                      <span class="ps-file__tag">PDF</span>
+                      <span>Document.pdf</span>
+                    </div>
+                    <span class="ps-btn">Next</span>
+                  </div>
+                  <span class="stage-shadow stage-shadow--phone"></span>
+                </div>
+              )}
+
+              {item.visual === 'phone-customise' && (
+                <div class="phone-frame">
+                  <span class="phone-frame__notch"></span>
+                  <div class="phone-screen">
+                    <span class="ps-brand">XeroxGo</span>
+                    <div class="ps-preview">
+                      <i></i><i></i><i></i>
+                    </div>
+                    <div class="ps-rows">
+                      <div class="ps-row">
+                        <span>Pages</span>
+                        <span class="ps-toggle"></span>
+                      </div>
+                      <div class="ps-row">
+                        <span>Copies</span>
+                        <span class="ps-toggle ps-toggle--on"></span>
+                      </div>
+                      <div class="ps-row">
+                        <span>Sides</span>
+                        <span class="ps-toggle ps-toggle--on"></span>
+                      </div>
+                    </div>
+                    <span class="ps-btn">Review</span>
+                  </div>
+                  <span class="stage-shadow stage-shadow--phone"></span>
+                </div>
+              )}
+
+              {item.visual === 'phone-token' && (
+                <div class="phone-frame">
+                  <span class="phone-frame__notch"></span>
+                  <div class="phone-screen ps-token-screen">
+                    <span class="ps-brand">XeroxGo</span>
+                    <span class="ps-token-label">Your print token</span>
+                    <strong class="ps-token-code">4821</strong>
+                    <span class="ps-token-note">Example 4-digit PIN</span>
+                    <span class="ps-token-est">Est. {formatInrRate(singleRate.amountInr * 5)} &middot; pay at kiosk</span>
+                    <span class="ps-btn">Order ready</span>
+                  </div>
+                  <span class="stage-shadow stage-shadow--phone"></span>
+                </div>
+              )}
+
+              {item.visual === 'kiosk-pay' && (
+                <div class="kiosk-figure">
+                  <Image
+                    src={kioskCutout}
+                    alt="XeroxGo kiosk displaying the token entry and UPI payment screen"
+                    widths={[220, 320, 440]}
+                    sizes="(max-width: 959px) 110px, 140px"
+                    quality={88}
+                    loading="lazy"
+                    decoding="async"
+                    class="kiosk-figure__img"
+                  />
+                  <span class="kiosk-badge" title="Illustrative payment indicator">
+                    <span class="kiosk-badge__dot"></span>
+                    <span>UPI</span>
+                  </span>
+                  <span class="stage-shadow stage-shadow--kiosk"></span>
+                </div>
+              )}
+
+              {item.visual === 'kiosk-collect' && (
+                <div class="kiosk-figure kiosk-figure--collect">
+                  <Image
+                    src={kioskCutout}
+                    alt="XeroxGo kiosk with a printed A4 document ready at the paper output tray"
+                    widths={[220, 320, 440]}
+                    sizes="(max-width: 959px) 110px, 140px"
+                    quality={88}
+                    loading="lazy"
+                    decoding="async"
+                    class="kiosk-figure__img"
+                  />
+                  <span class="kiosk-sheet-cue"></span>
+                  <span class="stage-shadow stage-shadow--kiosk"></span>
+                </div>
+              )}
+            </div>
+
+            <!-- Timeline node + connecting rail -->
+            <div class="journey-step__node-col">
+              <span class="step-node">{item.step}</span>
+            </div>
+
+            <!-- Concise label & description -->
+            <div class="journey-step__copy">
+              <h3 class="journey-step__title">{item.title}</h3>
+              <p class="journey-step__desc">{item.description}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="journey__footer" data-reveal>
+      <a
+        href={portalUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="journey__portal-link"
+      >
+        <span>Open print portal</span>
+        <span class="journey__portal-arrow" aria-hidden="true">&#8599;</span>
+      </a>
+      <span class="sr-only">({portalHost})</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .journey {
+    width: 100%;
+    background-color: var(--color-bg-primary);
+    border-top: 1px solid var(--color-border-subtle);
+    padding-block: clamp(3rem, 2.25rem + 2.5vw, 4.25rem);
+    overflow-x: clip;
+  }
+
+  .journey__container {
+    width: min(100% - (var(--gutter-inline) * 2), 1440px);
+    margin-inline: auto;
+  }
+
+  /* Centered editorial header */
+  .journey__header {
+    text-align: center;
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+
+  .journey__title {
+    font-size: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--color-text-primary);
+  }
+
+  .journey__subtitle {
+    margin-top: 0.625rem;
+    font-size: clamp(0.9375rem, 0.9rem + 0.22vw, 1.0625rem);
+    line-height: 1.48;
+    color: var(--color-text-secondary);
+  }
+
+  /* Subtle stage grouping labels (desktop only) */
+  .journey__groups {
+    display: none;
+  }
+
+  /* Mobile vertical timeline (zero horizontal scrolling, zero cards) */
+  .journey__steps {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    position: relative;
+  }
+
+  .journey-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2rem 6.5rem minmax(0, 1fr);
+    grid-template-areas: 'node visual copy';
+    align-items: center;
+    column-gap: 1rem;
+    transition-delay: calc(var(--stagger-i, 0) * 55ms);
+  }
+
+  .journey-step__node-col {
+    grid-area: node;
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Vertical connecting hairline on mobile */
+  .journey-step__node-col::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -1rem;
+    bottom: -1rem;
+    width: 1px;
+    background-color: var(--color-border-subtle);
+    transform: translateX(-50%);
+  }
+
+  .journey-step:first-child .journey-step__node-col::before {
+    top: 50%;
+  }
+
+  .journey-step:last-child .journey-step__node-col::before {
+    bottom: 50%;
+  }
+
+  .step-node {
+    position: relative;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    border: 1px solid rgba(6, 103, 214, 0.16);
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .journey-step__visual {
+    grid-area: visual;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 158px;
+  }
+
+  .journey-step__copy {
+    grid-area: copy;
+  }
+
+  .journey-step__title {
+    font-size: 1.0625rem;
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+  }
+
+  .journey-step__desc {
+    margin-top: 0.3rem;
+    font-size: 0.875rem;
+    line-height: 1.46;
+    color: var(--color-text-secondary);
+  }
+
+  /* Lightweight smartphone mockup */
+  .phone-frame {
+    position: relative;
+    width: 78px;
+    height: 152px;
+    border-radius: 15px;
+    padding: 4px;
+    background-color: #1d1d1f;
+    box-shadow: 0 8px 20px rgba(29, 29, 31, 0.12);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .phone-frame__notch {
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 4px;
+    border-radius: 999px;
+    background-color: #1d1d1f;
+    z-index: 2;
+  }
+
+  .phone-screen {
+    flex: 1;
+    border-radius: 11px;
+    background-color: #f7f9fc;
+    padding: 13px 6px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow: hidden;
+  }
+
+  .ps-brand {
+    font-size: 0.4375rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: -0.02em;
+    color: var(--color-accent);
+    text-align: center;
+  }
+
+  .ps-drop {
+    flex: 1;
+    border-radius: 7px;
+    border: 1px dashed rgba(6, 103, 214, 0.45);
+    background-color: var(--color-accent-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 0.375rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-accent);
+  }
+
+  .ps-plus {
+    font-size: 0.875rem;
+    line-height: 1;
+  }
+
+  .ps-file {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 4px;
+    border-radius: 5px;
+    background-color: #ffffff;
+    font-size: 0.35rem;
+    color: var(--color-text-primary);
+    border: 1px solid rgba(29, 29, 31, 0.06);
+  }
+
+  .ps-file__tag {
+    padding: 1px 2.5px;
+    border-radius: 2px;
+    background-color: #c43e35;
+    color: #fff;
+    font-size: 0.28rem;
+    font-weight: 700;
+  }
+
+  .ps-preview {
+    height: 36px;
+    border-radius: 5px;
+    background-color: #ffffff;
+    border: 1px solid rgba(29, 29, 31, 0.07);
+    padding: 7px 8px;
+    display: grid;
+    gap: 4px;
+    align-content: center;
+  }
+
+  .ps-preview i {
+    display: block;
+    height: 2.5px;
+    border-radius: 2px;
+    background-color: #d6dae2;
+  }
+
+  .ps-preview i:nth-child(2) { width: 70%; }
+  .ps-preview i:nth-child(3) { width: 85%; }
+
+  .ps-rows {
+    display: grid;
+    gap: 3.5px;
+    margin-block: auto;
+  }
+
+  .ps-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 3px 4px;
+    border-radius: 4px;
+    background-color: #ffffff;
+    font-size: 0.36rem;
+    color: var(--color-text-secondary);
+  }
+
+  .ps-toggle {
+    width: 14px;
+    height: 7px;
+    border-radius: 999px;
+    background-color: #d8dce4;
+    position: relative;
+  }
+
+  .ps-toggle::after {
+    content: '';
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #ffffff;
+  }
+
+  .ps-toggle--on {
+    background-color: var(--color-accent);
+  }
+
+  .ps-toggle--on::after {
+    left: 8px;
+  }
+
+  .ps-token-screen {
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .ps-token-label {
+    font-size: 0.36rem;
+    color: var(--color-text-secondary);
+  }
+
+  .ps-token-code {
+    font-size: 1.0625rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent);
+    line-height: 1.1;
+  }
+
+  .ps-token-note {
+    font-size: 0.31rem;
+    color: var(--color-text-secondary);
+  }
+
+  .ps-token-est {
+    font-size: 0.31rem;
+    color: var(--color-text-primary);
+    padding: 3px 4px;
+    border-radius: 4px;
+    background-color: #ffffff;
+    border: 1px solid rgba(29, 29, 31, 0.06);
+  }
+
+  .ps-btn {
+    margin-top: auto;
+    padding: 4px 0;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    font-size: 0.4rem;
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+  }
+
+  /* Authentic XeroxGo transparent kiosk figure */
+  .kiosk-figure {
+    position: relative;
+    height: 152px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .kiosk-figure__img {
+    height: 100%;
+    width: auto;
+    aspect-ratio: 730 / 1368;
+    object-fit: contain;
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+
+  .kiosk-badge {
+    position: absolute;
+    top: 12%;
+    right: -12px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: var(--radius-pill);
+    background-color: #ffffff;
+    border: 1px solid rgba(6, 103, 214, 0.2);
+    box-shadow: 0 4px 12px rgba(29, 29, 31, 0.08);
+    font-size: 0.5625rem;
+    font-weight: var(--font-weight-bold);
+    letter-spacing: 0.02em;
+    color: var(--color-accent);
+  }
+
+  .kiosk-badge__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color-brand-blue);
+  }
+
+  /* Restrained one-shot paper outlet highlight aligned to measured tray bounds */
+  .kiosk-sheet-cue {
+    position: absolute;
+    left: 16%;
+    top: 55%;
+    width: 39%;
+    height: 6%;
+    z-index: 3;
+    border-radius: 2px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(242, 245, 250, 0.95));
+    box-shadow: 0 2px 6px rgba(9, 123, 251, 0.16);
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+    transition:
+      opacity 520ms var(--ease-out-expo) 420ms,
+      transform 720ms var(--ease-out-expo) 420ms;
+  }
+
+  .journey-step.is-visible .kiosk-sheet-cue {
+    opacity: 0.88;
+    transform: translate3d(0, 1px, 0);
+  }
+
+  /* Subtle floor contact shadows */
+  .stage-shadow {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(29, 29, 31, 0.16) 0%, transparent 74%);
+    filter: blur(2.5px);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .stage-shadow--phone {
+    width: 82%;
+  }
+
+  .stage-shadow--kiosk {
+    width: 96%;
+  }
+
+  /* Footer portal link below subtle hairline */
+  .journey__footer {
+    margin-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+    padding-top: 1.375rem;
+    border-top: 1px solid var(--color-border-subtle);
+    display: flex;
+    justify-content: center;
+  }
+
+  .journey__portal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 40px;
+    padding-inline: 0.75rem;
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.015em;
+    color: var(--color-accent);
+    border-radius: var(--radius-sm);
+    transition: var(--transition-color);
+  }
+
+  .journey__portal-link:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .journey__portal-arrow {
+    font-size: 0.95em;
+    transition: transform var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .journey__portal-link:hover .journey__portal-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  @media (max-width: 359px) {
+    .journey-step {
+      grid-template-columns: 1.75rem 5.5rem minmax(0, 1fr);
+      column-gap: 0.75rem;
+    }
+  }
+
+  /* Desktop 5-Column Borderless Editorial Row (~480–540px total vertical height) */
+  @media (min-width: 960px) {
+    .journey__groups {
+      margin-top: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: 1.25rem;
+      margin-bottom: 0.875rem;
+    }
+
+    .journey__group {
+      font-size: 0.6875rem;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      text-align: center;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .journey__group--phone {
+      grid-column: 1 / span 3;
+      color: var(--color-accent);
+      border-bottom-color: rgba(6, 103, 214, 0.2);
+    }
+
+    .journey__group--kiosk {
+      grid-column: 4 / span 2;
+    }
+
+    .journey__steps {
+      margin-top: 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: 1.25rem;
+      row-gap: 0;
+      align-items: start;
+    }
+
+    .journey-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0;
+    }
+
+    .journey-step__visual {
+      height: 232px;
+      width: 100%;
+    }
+
+    /* Uniform scaled smartphone + kiosk silhouettes (226px visual height) */
+    .phone-frame {
+      width: 116px;
+      height: 224px;
+      border-radius: 22px;
+      padding: 6px;
+    }
+
+    .phone-frame__notch {
+      top: 10px;
+      width: 36px;
+      height: 6px;
+    }
+
+    .phone-screen {
+      border-radius: 16px;
+      padding: 20px 9px 9px;
+      gap: 8px;
+    }
+
+    .ps-brand { font-size: 0.625rem; }
+    .ps-drop { font-size: 0.5625rem; border-radius: 10px; gap: 4px; }
+    .ps-plus { font-size: 1.375rem; }
+    .ps-file { padding: 5px 6px; font-size: 0.5rem; gap: 5px; border-radius: 7px; }
+    .ps-file__tag { font-size: 0.42rem; padding: 1.5px 4px; border-radius: 3px; }
+    .ps-preview { height: 52px; padding: 10px 11px; gap: 6px; border-radius: 8px; }
+    .ps-preview i { height: 3.5px; }
+    .ps-rows { gap: 5px; }
+    .ps-row { padding: 4.5px 6px; font-size: 0.52rem; border-radius: 6px; }
+    .ps-toggle { width: 20px; height: 10px; }
+    .ps-toggle::after { width: 8px; height: 8px; }
+    .ps-toggle--on::after { left: 11px; }
+    .ps-token-label { font-size: 0.52rem; }
+    .ps-token-code { font-size: 1.625rem; }
+    .ps-token-note { font-size: 0.46rem; }
+    .ps-token-est { font-size: 0.46rem; padding: 4px 6px; border-radius: 6px; }
+    .ps-btn { font-size: 0.5625rem; padding: 6px 0; }
+
+    .kiosk-figure {
+      height: 224px;
+    }
+
+    .kiosk-badge {
+      top: 11%;
+      right: -18px;
+      padding: 4px 9px;
+      font-size: 0.625rem;
+    }
+
+    /* Horizontal connecting rail running through step circles */
+    .journey-step__node-col {
+      width: 100%;
+      margin-top: 1.125rem;
+      margin-bottom: 0.75rem;
+      align-self: auto;
+    }
+
+    .journey-step__node-col::before {
+      top: 50%;
+      bottom: auto;
+      left: 50%;
+      right: calc(-50% - 1.25rem);
+      width: auto;
+      height: 1px;
+      transform: translateY(-50%);
+    }
+
+    .journey-step:first-child .journey-step__node-col::before {
+      top: 50%;
+      left: 50%;
+    }
+
+    .journey-step:last-child .journey-step__node-col::before {
+      display: none;
+    }
+
+    .step-node {
+      width: 30px;
+      height: 30px;
+      font-size: 0.8125rem;
+    }
+
+    .journey-step__copy {
+      max-width: 14rem;
+    }
+
+    .journey-step__title {
+      font-size: 1rem;
+    }
+
+    .journey-step__desc {
+      font-size: 0.8125rem;
+    }
+  }
+
+  /* Reduced Motion Accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .journey-step {
+      transition-delay: 0ms;
+    }
+
+    .kiosk-sheet-cue {
+      opacity: 0;
+      transition: none;
+    }
+
+    .journey__portal-arrow {
+      transition: none;
+    }
+  }
+</style>

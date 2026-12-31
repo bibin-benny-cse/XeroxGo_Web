@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BUSINESS_CONFIG } from '../config/business';
+---
+
+<BaseLayout
+  title="Contact Us"
+  description="Contact XeroxGo customer support for help with document printing, payment verification, print tokens or refunds."
+>
+  <section class="contact-hero">
+    <div class="container--narrow stack-md">
+      <p class="eyebrow">Contact Us</p>
+      <h1 class="display-title">We're here to help.</h1>
+      <p class="lead">
+        Need assistance with document printing, payment verification, print tokens or refunds?
+        Contact the XeroxGo team.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--surface-primary section--bordered" aria-label="Contact channels and locations">
+    <div class="container--narrow contact-grid">
+      <div class="contact-block">
+        <p class="eyebrow">Customer support</p>
+        <dl class="contact-dl">
+          <div>
+            <dt>Email</dt>
+            <dd>
+              <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`} class="contact-link">
+                {BUSINESS_CONFIG.supportEmail}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd>
+              <a href={BUSINESS_CONFIG.supportPhoneHref} class="contact-link">
+                {BUSINESS_CONFIG.supportPhone}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="contact-block">
+        <p class="eyebrow">Business information</p>
+        <p class="contact-strong">{BUSINESS_CONFIG.brandName}</p>
+        <p class="prose-muted">
+          Operated by {BUSINESS_CONFIG.legalMerchantName}, Sole Proprietor.
+        </p>
+        <p class="prose-muted">{BUSINESS_CONFIG.businessLocation}.</p>
+      </div>
+
+      <div class="contact-block">
+        <p class="eyebrow">Kiosk location</p>
+        <p class="contact-strong">{BUSINESS_CONFIG.kioskLocation.name}</p>
+        <p class="prose-muted">{BUSINESS_CONFIG.kioskLocation.locality}.</p>
+        <p class="contact-note">
+          This is the kiosk installation site and is separate from the registered business
+          address.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered" aria-labelledby="assistance-heading">
+    <div class="container--narrow stack-md">
+      <h2 id="assistance-heading" class="section-title">Payment and printing assistance</h2>
+      <p class="prose-muted">
+        When contacting XeroxGo regarding a print order, please provide:
+      </p>
+      <ul class="checklist">
+        <li>Print order reference or token.</li>
+        <li>Payment transaction reference, if applicable.</li>
+        <li>Date and approximate time of the transaction.</li>
+        <li>Kiosk location.</li>
+        <li>Description of the issue.</li>
+      </ul>
+      <p class="safety-note">
+        Do not share your UPI PIN, banking password, OTP or other confidential payment
+        credentials.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--surface-primary section--bordered" aria-labelledby="grievance-heading">
+    <div class="container--narrow stack-md">
+      <h2 id="grievance-heading" class="section-title">Consumer and privacy grievances</h2>
+      <p class="prose-muted">
+        Customers may raise service-related, payment-related and privacy-related concerns
+        through our published customer support email and telephone channels listed above.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-hero {
+    padding-top: clamp(3rem, 2rem + 4vw, 5.25rem);
+    padding-bottom: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+    background-color: var(--color-bg-page);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .contact-block {
+    padding-left: 1.125rem;
+    border-left: 2px solid var(--color-brand-blue);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .contact-dl {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .contact-dl dt {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .contact-dl dd {
+    margin-top: 0.1rem;
+  }
+
+  .contact-link {
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    word-break: break-word;
+  }
+
+  .contact-link:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .contact-strong {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+
+  .contact-note {
+    margin-top: 0.25rem;
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .checklist {
+    padding-left: 1.25rem;
+    list-style: disc;
+    display: grid;
+    gap: 0.5rem;
+    color: var(--color-text-secondary);
+    font-size: var(--text-base);
+  }
+
+  .safety-note {
+    margin-top: 0.5rem;
+    padding: 0.875rem 1.125rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-primary);
+    border-left: 3px solid var(--color-text-primary);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+  }
+</style>

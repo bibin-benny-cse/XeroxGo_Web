@@ -1,0 +1,217 @@
+---
+import PolicyLayout from '../layouts/PolicyLayout.astro';
+import type { TocItem } from '../layouts/PolicyLayout.astro';
+import { BUSINESS_CONFIG } from '../config/business';
+
+const toc: readonly TocItem[] = [
+  { id: 'information-processed', label: '1. Information we process' },
+  { id: 'purpose', label: '2. Purpose of processing' },
+  { id: 'uploaded-documents', label: '3. Uploaded documents' },
+  { id: 'retention-deletion', label: '4. Document retention and deletion' },
+  { id: 'payment-privacy', label: '5. Payment privacy' },
+  { id: 'information-sharing', label: '6. Information sharing' },
+  { id: 'security', label: '7. Security' },
+  { id: 'storage-analytics', label: '8. Website storage and analytics' },
+  { id: 'customer-rights', label: '9. Customer rights and requests' },
+  { id: 'minors', label: '10. Services involving minors' },
+  { id: 'policy-updates', label: '11. Policy updates' },
+  { id: 'privacy-contact', label: '12. Privacy contact' },
+];
+---
+
+<PolicyLayout
+  title="Privacy Policy"
+  description="How XeroxGo collects, processes, retains and protects customer information and uploaded documents."
+  toc={toc}
+>
+  <p class="policy-intro">
+    XeroxGo respects the privacy of customers using its websites, document-upload portal and
+    self-service printing machines.
+  </p>
+  <p class="policy-intro">
+    This Privacy Policy explains how information is collected, processed, retained and
+    protected.
+  </p>
+
+  <section id="information-processed">
+    <h2>1. Information we process</h2>
+    <p>Depending on the service used, XeroxGo may process:</p>
+    <ul>
+      <li>Documents uploaded for printing.</li>
+      <li>Document names and associated metadata.</li>
+      <li>Document previews and converted print-ready files.</li>
+      <li>Selected printing preferences.</li>
+      <li>Print tokens and order references.</li>
+      <li>Payment amounts, transaction references and payment statuses.</li>
+      <li>Technical information necessary for system operation and security.</li>
+      <li>Contact information voluntarily provided for customer support.</li>
+    </ul>
+  </section>
+
+  <section id="purpose">
+    <h2>2. Purpose of processing</h2>
+    <p>Information is processed for legitimate service-related purposes, including:</p>
+    <ul>
+      <li>Document uploading and preparation.</li>
+      <li>File conversion and print previews.</li>
+      <li>Printing cost calculation.</li>
+      <li>Print order processing.</li>
+      <li>Payment verification.</li>
+      <li>Printing and service delivery.</li>
+      <li>Refund processing.</li>
+      <li>Technical troubleshooting.</li>
+      <li>Customer support and grievance resolution.</li>
+      <li>Required accounting and legal recordkeeping.</li>
+    </ul>
+  </section>
+
+  <section id="uploaded-documents">
+    <h2>3. Uploaded documents</h2>
+    <p>
+      Uploaded documents are processed for the purpose of providing the requested printing
+      service.
+    </p>
+    <p>
+      XeroxGo does not sell uploaded documents or use their contents for advertising or
+      unrelated commercial purposes.
+    </p>
+    <p>
+      Documents may be temporarily processed and stored as necessary to complete the requested
+      printing service.
+    </p>
+  </section>
+
+  <section id="retention-deletion">
+    <h2>4. Document retention and deletion</h2>
+
+    <h3>Successful printing orders</h3>
+    <p>
+      Documents and associated temporary printing files are deleted after successful completion
+      of the printing process, according to the implemented deletion procedure.
+    </p>
+
+    <h3>Unpaid and abandoned orders</h3>
+    <p>
+      Unpaid orders and their associated uploaded documents are scheduled for automatic removal
+      after {BUSINESS_CONFIG.policyCommitments.proposedUnpaidRetentionHours} hour of the
+      applicable order expiry period.
+    </p>
+
+    <h3>Failed or incomplete paid orders</h3>
+    <p>
+      Documents may be temporarily retained where necessary to recover an interrupted print job
+      or resolve a service failure, subject to a defined maximum retention period.
+    </p>
+
+    <h3>Transaction records</h3>
+    <p>
+      Necessary payment references, refund records and order metadata may be retained for
+      accounting, service recovery, dispute resolution and applicable legal obligations.
+    </p>
+  </section>
+
+  <section id="payment-privacy">
+    <h2>5. Payment privacy</h2>
+    <p>
+      Payments are processed through {BUSINESS_CONFIG.payments.provider} and associated
+      authorised payment systems.
+    </p>
+    <p>
+      XeroxGo does not collect or store confidential payment credentials such as UPI PINs,
+      banking passwords or banking authentication codes.
+    </p>
+    <p>
+      Payment-related transaction information may be retained for order verification, refunds
+      and accounting purposes.
+    </p>
+    <p>
+      Razorpay&apos;s processing of payment information is also subject to its own{' '}
+      <a
+        href={BUSINESS_CONFIG.payments.privacyPolicyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Privacy Policy
+      </a>.
+    </p>
+  </section>
+
+  <section id="information-sharing">
+    <h2>6. Information sharing</h2>
+    <p>
+      Information may be processed by service providers necessary for document processing,
+      website hosting, cloud storage, payment processing and technical service delivery.
+    </p>
+    <p>Information may also be disclosed where required by applicable law.</p>
+    <p>XeroxGo does not sell customer personal information.</p>
+  </section>
+
+  <section id="security">
+    <h2>7. Security</h2>
+    <p>
+      XeroxGo implements reasonable technical and organisational measures intended to protect
+      customer information and documents against unauthorised access, loss, misuse or
+      disclosure.
+    </p>
+  </section>
+
+  <section id="storage-analytics">
+    <h2>8. Website storage and analytics</h2>
+    <p>
+      The website and printing portal may use browser storage or similar technologies where
+      necessary to maintain service functionality.
+    </p>
+  </section>
+
+  <section id="customer-rights">
+    <h2>9. Customer rights and requests</h2>
+    <p>
+      Customers may contact XeroxGo to raise privacy concerns, request correction or deletion
+      of applicable personal information and exercise other rights available under applicable
+      law.
+    </p>
+    <p>
+      Certain transaction records may need to be retained for legitimate accounting, legal or
+      dispute-resolution purposes.
+    </p>
+  </section>
+
+  <section id="minors">
+    <h2>10. Services involving minors</h2>
+    <p>
+      XeroxGo may be used in educational environments. Applicable age-related privacy
+      requirements and any required notices or consent procedures apply in accordance with
+      Indian law.
+    </p>
+  </section>
+
+  <section id="policy-updates">
+    <h2>11. Policy updates</h2>
+    <p>
+      This Privacy Policy may be revised when service features, data processing practices or
+      applicable legal requirements change.
+    </p>
+    <p>The latest approved policy will be published on the XeroxGo website.</p>
+  </section>
+
+  <section id="privacy-contact">
+    <h2>12. Privacy contact</h2>
+    <ul class="policy-contact-list">
+      <li>
+        <strong>Responsible business operator:</strong> {BUSINESS_CONFIG.legalMerchantName},
+        trading as {BUSINESS_CONFIG.brandName}.
+      </li>
+      <li>
+        <strong>Business location:</strong> {BUSINESS_CONFIG.businessLocation}.
+      </li>
+      <li>
+        <strong>Email:</strong>{' '}
+        <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`}>{BUSINESS_CONFIG.supportEmail}</a>
+      </li>
+      <li>
+        <strong>Phone:</strong>{' '}
+        <a href={BUSINESS_CONFIG.supportPhoneHref}>{BUSINESS_CONFIG.supportPhone}</a>
+      </li>
+    </ul>
+  </section>
+</PolicyLayout>

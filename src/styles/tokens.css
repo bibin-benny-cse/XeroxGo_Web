@@ -1,0 +1,138 @@
+/* ==========================================================================
+   XeroxGo Design System Tokens
+   Neutral light-grey editorial canvas with crisp white & dark surfaces,
+   paired with XeroxGo's official brand blue (#097BFB) and silver (#CDCDCD).
+   ========================================================================== */
+
+:root {
+  /* Palette — Surfaces & Neutrals */
+  --color-bg-page: #f5f5f7;
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f5f5f7;
+  --color-bg-dark: #09090b;
+  --color-bg-dark-elevated: #161618;
+  --color-bg-header: rgba(245, 245, 247, 0.84);
+
+  --color-text-primary: #1d1d1f;
+  --color-text-secondary: #6e6e73;
+  --color-text-tertiary: #86868b;
+  --color-text-inverse: #f5f5f7;
+  --color-text-inverse-muted: #a1a1a6;
+
+  --color-border-subtle: rgba(29, 29, 31, 0.08);
+  --color-border-default: rgba(29, 29, 31, 0.14);
+  --color-border-inverse: rgba(255, 255, 255, 0.14);
+
+  /* Palette — Brand Accent (official XeroxGo XG logo: #097BFB / #CDCDCD) */
+  --color-brand-blue: #097bfb;
+  --color-brand-silver: #cdcdcd;
+  --color-accent: #0667d6; /* WCAG AA accessible text/button blue matching #097BFB hue */
+  --color-accent-hover: #0553ad;
+  --color-accent-soft: #ecf4ff;
+  --color-accent-on-dark: #4da0ff;
+  --color-status-ok: #1f8a4c;
+  --color-status-ok-on-dark: #30d158;
+  --color-focus-ring: #0667d6;
+
+  /* Typography — Font Families */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, system-ui, sans-serif;
+
+  /* Typography — Fluid Type Scale */
+  --text-xs: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);
+  --text-sm: clamp(0.875rem, 0.855rem + 0.08vw, 0.9375rem);
+  --text-base: clamp(1rem, 0.98rem + 0.08vw, 1.0625rem);
+  --text-lg: clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem);
+  --text-xl: clamp(1.375rem, 1.24rem + 0.55vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.45rem + 1.2vw, 2.5rem);
+  --text-3xl: clamp(2.125rem, 1.65rem + 1.9vw, 3.25rem);
+  --text-display: clamp(2.375rem, 1.65rem + 3.6vw, 4.75rem);
+
+  /* Typography — Weights */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Typography — Line Heights */
+  --leading-tight: 1.05;
+  --leading-snug: 1.16;
+  --leading-normal: 1.47;
+  --leading-relaxed: 1.62;
+
+  /* Typography — Letter Spacing */
+  --tracking-display: -0.04em;
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.022em;
+  --tracking-normal: -0.015em;
+  --tracking-wide: 0.08em;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Fluid Section & Gutter Spacing */
+  --section-space-sm: clamp(2.5rem, 2rem + 2.5vw, 4rem);
+  --section-space-md: clamp(3.75rem, 2.75rem + 3.5vw, 5.25rem);
+  --section-space-lg: clamp(4.75rem, 3.25rem + 5vw, 7rem);
+  --gutter-inline: clamp(1.25rem, 0.75rem + 2vw, 2.5rem);
+
+  /* Layout Dimensions */
+  --container-max: 1080px;
+  --container-wide: 1160px;
+  --container-narrow: 760px;
+  --measure-reading: 62ch;
+  --header-height: 3.375rem; /* 54px compact sticky bar */
+
+  /* Border Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-none: none;
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 14px 32px rgba(0, 0, 0, 0.08);
+  --shadow-chip: 0 10px 30px rgba(0, 0, 0, 0.09), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-btn: 0 6px 20px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-btn-hover: 0 12px 30px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.1);
+
+  /* Transitions & Unified Motion Scale */
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-press: 160ms;
+  --duration-fast: 160ms;
+  --duration-hover: 220ms;
+  --duration-menu: 260ms;
+  --duration-page: 240ms;
+  --duration-base: 260ms;
+  --duration-reveal: 440ms;
+  --duration-slow: 440ms;
+  --duration-hero: 660ms;
+  --shadow-header: 0 4px 20px rgba(29, 29, 31, 0.06);
+  --transition-color: color var(--duration-hover) var(--ease-standard),
+    background-color var(--duration-hover) var(--ease-standard),
+    border-color var(--duration-hover) var(--ease-standard);
+  --transition-menu: grid-template-rows var(--duration-menu) var(--ease-out-expo),
+    opacity var(--duration-menu) var(--ease-standard);
+
+  /* Layering */
+  --z-base: 1;
+  --z-header: 100;
+  --z-overlay: 200;
+  --z-skip-link: 300;
+}

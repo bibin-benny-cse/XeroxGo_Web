@@ -1,0 +1,293 @@
+---
+import { BUSINESS_CONFIG } from '../config/business';
+
+const formats = BUSINESS_CONFIG.supportedFormats;
+---
+
+<section class="formats-sec" id="supported-formats" aria-labelledby="formats-heading">
+  <div class="container--wide">
+    <header class="formats-header" data-reveal>
+      <h2 id="formats-heading" class="formats-title">
+        Your files. Ready to print.{' '}
+        <span class="formats-title__dim">Automatic conversion. No extra steps.</span>
+      </h2>
+      <p class="formats-subtitle">
+        Supported documents are automatically converted into print-ready PDFs.
+      </p>
+    </header>
+
+    <ul class="formats-grid" role="list">
+      {
+        formats.map((format, index) => (
+          <li
+            class="format-item"
+            data-reveal
+            style={`--stagger-i: ${index}; --format-accent: ${format.accentColor};`}
+          >
+            <div class="format-tile" aria-hidden="true">
+              <div class:list={['doc-sheet', { 'doc-sheet--image': format.variant === 'image' }]}>
+                <span class="doc-sheet__fold"></span>
+                {format.variant === 'image' ? (
+                  <span class="doc-sheet__photo">
+                    <span class="doc-sheet__sun"></span>
+                    <span class="doc-sheet__peak"></span>
+                  </span>
+                ) : (
+                  <span class="doc-sheet__lines">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                  </span>
+                )}
+                <span class="doc-sheet__badge">{format.badge}</span>
+              </div>
+            </div>
+
+            <div class="format-meta">
+              <p class="format-name">{format.category}</p>
+              <p class="format-exts">{format.extensions.join(', ')}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .formats-sec {
+    width: 100%;
+    background-color: var(--color-bg-page);
+    border-top: 1px solid var(--color-border-subtle);
+    padding-block: clamp(3.5rem, 2.5rem + 3.5vw, 5.5rem);
+  }
+
+  .formats-header {
+    max-width: 56rem;
+  }
+
+  .formats-title {
+    font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.75rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.12;
+    letter-spacing: -0.032em;
+    color: var(--color-text-primary);
+    text-wrap: balance;
+  }
+
+  .formats-title__dim {
+    color: var(--color-text-secondary);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .formats-subtitle {
+    margin-top: 0.75rem;
+    font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+    max-width: 44ch;
+  }
+
+  /* Mobile-first responsive grid (NO horizontal carousel) */
+  .formats-grid {
+    margin-top: clamp(2rem, 1.5rem + 1.8vw, 2.75rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.875rem;
+  }
+
+  @media (min-width: 360px) {
+    .formats-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.375rem 0.875rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .formats-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.75rem 1.125rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .formats-grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 1.25rem 0.9375rem;
+    }
+  }
+
+  /* Individual format item with staggered reveal */
+  .format-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition-delay: calc(var(--stagger-i, 0) * 45ms);
+  }
+
+  /* Crisp white tile on soft neutral section canvas */
+  .format-tile {
+    width: 100%;
+    aspect-ratio: 1 / 1.06;
+    border-radius: clamp(1rem, 0.75rem + 0.6vw, 1.25rem);
+    background-color: var(--color-bg-primary);
+    box-shadow: 0 4px 18px rgba(29, 29, 31, 0.045);
+    display: grid;
+    place-items: center;
+    padding: clamp(0.75rem, 0.5rem + 0.8vw, 1.125rem);
+    transition:
+      transform var(--duration-hover) var(--ease-out-expo),
+      box-shadow var(--duration-hover) var(--ease-out-expo);
+  }
+
+  @media (hover: hover) {
+    .format-item:hover .format-tile {
+      transform: translate3d(0, -4px, 0);
+      box-shadow: 0 12px 28px rgba(29, 29, 31, 0.085);
+    }
+  }
+
+  /* Original crisp CSS document sheet with folded corner */
+  .doc-sheet {
+    position: relative;
+    width: 3.375rem;
+    height: 4.25rem;
+    border-radius: 6px;
+    background-color: #ffffff;
+    border: 1px solid #e2e3e8;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Clean folded dog-ear corner in top-right */
+  .doc-sheet__fold {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 15px;
+    height: 15px;
+    background: linear-gradient(
+      225deg,
+      var(--color-bg-primary) 48%,
+      #d9dbe2 49%,
+      #eef0f4 52%,
+      #e7e9ee 100%
+    );
+    border-bottom-left-radius: 4px;
+  }
+
+  .doc-sheet__lines {
+    position: absolute;
+    left: 10px;
+    right: 11px;
+    top: 22px;
+    display: grid;
+    gap: 5.5px;
+  }
+
+  .doc-sheet__lines i {
+    display: block;
+    height: 3px;
+    border-radius: 2px;
+    background-color: #e3e4ea;
+  }
+
+  .doc-sheet__lines i:nth-child(2) {
+    width: 74%;
+  }
+
+  .doc-sheet__lines i:nth-child(3) {
+    width: 88%;
+  }
+
+  /* Subtle geometric landscape icon inside image sheet */
+  .doc-sheet__photo {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 19px;
+    height: 22px;
+    border-radius: 3px;
+    background-color: rgba(110, 72, 184, 0.09);
+    overflow: hidden;
+  }
+
+  .doc-sheet__sun {
+    position: absolute;
+    top: 4px;
+    right: 5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: rgba(110, 72, 184, 0.45);
+  }
+
+  .doc-sheet__peak {
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: -1px;
+    height: 12px;
+    background: rgba(110, 72, 184, 0.28);
+    clip-path: polygon(0 100%, 34% 22%, 58% 68%, 78% 36%, 100% 100%);
+  }
+
+  /* Recognisable coloured file-extension badge */
+  .doc-sheet__badge {
+    position: absolute;
+    left: -7px;
+    bottom: 9px;
+    padding: 2.5px 6px;
+    border-radius: 4.5px;
+    background-color: var(--format-accent, var(--color-accent));
+    color: #ffffff;
+    font-size: 0.5625rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  }
+
+  .format-meta {
+    margin-top: 0.75rem;
+    width: 100%;
+  }
+
+  .format-name {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.015em;
+    color: var(--color-text-primary);
+    line-height: 1.25;
+  }
+
+  .format-exts {
+    margin-top: 0.2rem;
+    font-size: 0.6875rem;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    color: var(--color-text-secondary);
+    text-wrap: balance;
+  }
+
+  @media (min-width: 1024px) {
+    .doc-sheet {
+      width: 3.125rem;
+      height: 4rem;
+    }
+
+    .format-exts {
+      font-size: 0.625rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .format-item {
+      transition-delay: 0ms;
+    }
+
+    .format-tile {
+      transition: none;
+    }
+  }
+</style>

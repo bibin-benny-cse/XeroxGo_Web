@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SupportedFormats from '../components/SupportedFormats.astro';
+import CinematicReveal from '../components/CinematicReveal.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import WorkflowRail from '../components/WorkflowRail.astro';
+import PricingPreview from '../components/PricingPreview.astro';
+import FaqSection from '../components/FaqSection.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import scalabilityPoster from '../assets/images/xeroxgo-scalability-start.jpg';
+---
+
+<BaseLayout>
+  <Hero />
+  <SupportedFormats />
+  <CinematicReveal />
+  <CinematicReveal
+    id="scalability-reveal"
+    eyebrow="Vision"
+    title="Designed to scale."
+    titleDim="Proposed deployment vision."
+    videoSrc="/videos/xeroxgo-scalability-scrub.mp4"
+    posterImage={scalabilityPoster}
+    alt="XeroxGo automated self-service printing kiosk shown in a campus setting"
+    ariaLabel="Scroll-controlled scalability vision showcase of the XeroxGo kiosk"
+    surface="secondary"
+    desktopTrackHeight="260svh"
+    mobileTrackHeight="220svh"
+  />
+  <FeatureGrid />
+  <WorkflowRail />
+  <PricingPreview />
+  <FaqSection />
+  <ClosingCta />
+</BaseLayout>

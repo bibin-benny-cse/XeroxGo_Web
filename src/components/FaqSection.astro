@@ -1,0 +1,111 @@
+---
+import { BUSINESS_CONFIG, formatInrRate } from '../config/business';
+
+const singleRate = BUSINESS_CONFIG.printingRates[0];
+const doubleRate = BUSINESS_CONFIG.printingRates[1];
+
+const FAQS = [
+  {
+    q: 'How much does printing cost?',
+    a: `A4 black-and-white single-sided printing is ${formatInrRate(singleRate.amountInr)} ${singleRate.unit}, and double-sided printing is ${formatInrRate(doubleRate.amountInr)} ${doubleRate.unit}. The full price is shown before payment.`,
+  },
+  {
+    q: 'How do I print a document?',
+    a: 'Scan the QR code on the XeroxGo kiosk, upload your documents on your phone, customise your print settings, receive your 4-digit print token, then enter the token at the kiosk to pay via UPI and collect your printouts.',
+  },
+  {
+    q: 'How can I pay?',
+    a: 'Payments are cashless through digital UPI payments — no coins, cash, or exact change required.',
+  },
+  {
+    q: 'What happens to my uploaded documents?',
+    a: 'Uploaded documents are used solely for printing and deleted afterwards. Card and UPI payment details are never stored by XeroxGo.',
+  },
+] as const;
+---
+
+<section class="faq-sec" aria-labelledby="faq-heading">
+  <div class="container">
+    <h2 id="faq-heading" class="section-title" data-reveal>
+      Questions. <span class="section-title__dim">Quick answers.</span>
+    </h2>
+
+    <div class="faq-list" data-reveal>
+      {
+        FAQS.map((item) => (
+          <details class="faq-item">
+            <summary class="faq-item__q">{item.q}</summary>
+            <p class="faq-item__a">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-sec {
+    padding-top: var(--section-space-md);
+  }
+
+  .faq-list {
+    margin-top: 1.5rem;
+    background-color: var(--color-bg-primary);
+    border-radius: var(--radius-lg);
+    padding: 0.25rem clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    box-shadow: var(--shadow-card);
+  }
+
+  .faq-item + .faq-item {
+    border-top: 1px solid var(--color-border-subtle);
+  }
+
+  .faq-item__q {
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+    padding: 1.1875rem 2.25rem 1.1875rem 0;
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.018em;
+    color: var(--color-text-primary);
+    transition: color var(--duration-hover) var(--ease-standard);
+  }
+
+  .faq-item__q:hover {
+    color: var(--color-accent);
+  }
+
+  .faq-item__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__q::before,
+  .faq-item__q::after {
+    content: '';
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    width: 13px;
+    height: 1.6px;
+    border-radius: 1px;
+    background-color: var(--color-text-secondary);
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+
+  .faq-item__q::after {
+    transform: rotate(90deg);
+  }
+
+  .faq-item[open] .faq-item__q::after {
+    transform: rotate(0deg);
+  }
+
+  .faq-item__a {
+    padding: 0 1rem 1.375rem 0;
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+    max-width: 64ch;
+  }
+</style>

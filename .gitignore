@@ -1,0 +1,57 @@
+# Build output & deployment cache
+dist/
+.astro/
+.vercel/
+
+# Dependencies
+node_modules/
+
+# Environment variables & sensitive credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+credentials*.json
+*secret*
+*service-account*.json
+
+# Confidential startup documentation
+*Startup_Proposal*
+*startup-proposal*
+*proposal*.pdf
+*pitch*.pdf
+confidential/
+internal-docs/
+
+# Large archived raw source videos (kept locally outside public/ and dist/)
+archive/videos/*.mp4
+
+# Logs & temporary files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+tmp/
+temp/
+
+# Dev caches
+.cache/
+.npm/
+.eslintcache
+*.tsbuildinfo
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
