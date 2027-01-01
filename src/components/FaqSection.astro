@@ -7,19 +7,23 @@ const doubleRate = BUSINESS_CONFIG.printingRates[1];
 const FAQS = [
   {
     q: 'How much does printing cost?',
-    a: `A4 black-and-white single-sided printing is ${formatInrRate(singleRate.amountInr)} ${singleRate.unit}, and double-sided printing is ${formatInrRate(doubleRate.amountInr)} ${doubleRate.unit}. The full price is shown before payment.`,
+    a: `A4 black-and-white single-sided printing is ${formatInrRate(singleRate.amountInr)} ${singleRate.unit}, and double-sided printing is ${formatInrRate(doubleRate.amountInr)} ${doubleRate.unit}, with ₹0 additional service charges. Odd-page duplex orders charge ₹3 for the final single-sided sheet.`,
   },
   {
     q: 'How do I print a document?',
-    a: 'Scan the QR code on the XeroxGo kiosk, upload your documents on your phone, customise your print settings, receive your 4-digit print token, then enter the token at the kiosk to pay via UPI and collect your printouts.',
+    a: 'Upload your documents through the customer portal, customise your print settings and receive a unique print token. At the physical kiosk, enter your token, review the calculated amount, pay via the dynamic UPI QR code, collect your prints and access your digital receipt.',
   },
   {
     q: 'How can I pay?',
-    a: 'Payments are cashless through digital UPI payments — no coins, cash, or exact change required.',
+    a: 'Payments are cashless through a fixed-amount dynamic UPI QR code powered by Razorpay at the physical kiosk. Uploading documents requires no payment.',
+  },
+  {
+    q: 'What are the kiosk operating hours?',
+    a: 'XeroxGo kiosks are designed for round-the-clock operation, though actual hours depend on the installation location. For the planned initial kiosk at Vimal Jyothi Engineering College, Chemperi, operating hours are 8:00 AM – 6:00 PM IST (subject to campus accessibility and holidays). Customer support is available 8:00 AM – 10:00 PM IST.',
   },
   {
     q: 'What happens to my uploaded documents?',
-    a: 'Uploaded documents are used solely for printing and deleted afterwards. Card and UPI payment details are never stored by XeroxGo.',
+    a: 'Uploaded documents are processed solely for printing and handled in accordance with our Privacy Policy. UPI PINs, banking passwords and sensitive payment credentials are never collected or stored by XeroxGo.',
   },
 ] as const;
 ---

@@ -5,7 +5,7 @@ import { BUSINESS_CONFIG } from '../config/business';
 
 <BaseLayout
   title="Contact Us"
-  description="Contact XeroxGo customer support for help with document printing, payment verification, print tokens or refunds."
+  description="Contact XeroxGo customer support and grievance officer for help with document printing, payment verification, print tokens or refunds."
 >
   <section class="contact-hero">
     <div class="container--narrow stack-md">
@@ -18,10 +18,30 @@ import { BUSINESS_CONFIG } from '../config/business';
     </div>
   </section>
 
-  <section class="section section--surface-primary section--bordered" aria-label="Contact channels and locations">
+  <section class="section section--surface-primary section--bordered" aria-label="Merchant, support, grievance and kiosk details">
     <div class="container--narrow contact-grid">
       <div class="contact-block">
-        <p class="eyebrow">Customer support</p>
+        <h2 class="eyebrow">Registered merchant</h2>
+        <p class="contact-strong">{BUSINESS_CONFIG.brandName}</p>
+        <p class="prose-muted">
+          Owned and operated by <strong>{BUSINESS_CONFIG.legalMerchantName}</strong> (
+          {BUSINESS_CONFIG.businessConstitution}).
+        </p>
+        <p class="prose-muted">
+          Razorpay registered business &amp; brand name:{' '}
+          <strong>{BUSINESS_CONFIG.razorpayRegisteredBusinessName}</strong>.
+        </p>
+        <p class="prose-muted">
+          {BUSINESS_CONFIG.businessAddressLines[0]}<br />
+          {BUSINESS_CONFIG.businessAddressLines[1]}
+        </p>
+        <p class="contact-note">
+          Registered merchant address in Kasaragod (separate from the kiosk location in Kannur).
+        </p>
+      </div>
+
+      <div class="contact-block">
+        <h2 class="eyebrow">Customer support</h2>
         <dl class="contact-dl">
           <div>
             <dt>Email</dt>
@@ -39,25 +59,42 @@ import { BUSINESS_CONFIG } from '../config/business';
               </a>
             </dd>
           </div>
+          <div>
+            <dt>Support hours</dt>
+            <dd class="contact-hours">{BUSINESS_CONFIG.supportOperatingHours}</dd>
+          </div>
         </dl>
       </div>
 
       <div class="contact-block">
-        <p class="eyebrow">Business information</p>
-        <p class="contact-strong">{BUSINESS_CONFIG.brandName}</p>
+        <h2 class="eyebrow">Grievance redressal</h2>
+        <p class="contact-strong">{BUSINESS_CONFIG.grievanceContact.name}</p>
+        <p class="prose-muted">{BUSINESS_CONFIG.grievanceContact.designation}</p>
         <p class="prose-muted">
-          Operated by {BUSINESS_CONFIG.legalMerchantName}, Sole Proprietor.
+          Email:{' '}
+          <a href={`mailto:${BUSINESS_CONFIG.grievanceContact.email}`} class="inline-link">
+            {BUSINESS_CONFIG.grievanceContact.email}
+          </a>
         </p>
-        <p class="prose-muted">{BUSINESS_CONFIG.businessLocation}.</p>
+        <p class="prose-muted">
+          Phone:{' '}
+          <a href={BUSINESS_CONFIG.grievanceContact.phoneHref} class="inline-link">
+            {BUSINESS_CONFIG.grievanceContact.phone}
+          </a>
+        </p>
       </div>
 
       <div class="contact-block">
-        <p class="eyebrow">Kiosk location</p>
+        <h2 class="eyebrow">Kiosk location</h2>
         <p class="contact-strong">{BUSINESS_CONFIG.kioskLocation.name}</p>
         <p class="prose-muted">{BUSINESS_CONFIG.kioskLocation.locality}.</p>
+        <p class="prose-muted">
+          <strong>Hours:</strong> {BUSINESS_CONFIG.kioskLocation.operatingHours},{' '}
+          {BUSINESS_CONFIG.kioskLocation.availabilityNote.toLowerCase()}
+        </p>
         <p class="contact-note">
-          This is the kiosk installation site and is separate from the registered business
-          address.
+          {BUSINESS_CONFIG.kioskLocation.status}. This kiosk site in Kannur is separate from the
+          registered merchant address in Kasaragod.
         </p>
       </div>
     </div>
@@ -82,16 +119,6 @@ import { BUSINESS_CONFIG } from '../config/business';
       </p>
     </div>
   </section>
-
-  <section class="section section--surface-primary section--bordered" aria-labelledby="grievance-heading">
-    <div class="container--narrow stack-md">
-      <h2 id="grievance-heading" class="section-title">Consumer and privacy grievances</h2>
-      <p class="prose-muted">
-        Customers may raise service-related, payment-related and privacy-related concerns
-        through our published customer support email and telephone channels listed above.
-      </p>
-    </div>
-  </section>
 </BaseLayout>
 
 <style>
@@ -105,6 +132,13 @@ import { BUSINESS_CONFIG } from '../config/business';
     display: grid;
     grid-template-columns: 1fr;
     gap: 2.25rem;
+  }
+
+  @media (min-width: 720px) {
+    .contact-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.75rem 3.5rem;
+    }
   }
 
   .contact-block {
@@ -131,7 +165,7 @@ import { BUSINESS_CONFIG } from '../config/business';
   }
 
   .contact-link {
-    font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
     font-weight: var(--font-weight-semibold);
     color: var(--color-accent);
     text-decoration: underline;
@@ -141,6 +175,23 @@ import { BUSINESS_CONFIG } from '../config/business';
 
   .contact-link:hover {
     color: var(--color-accent-hover);
+  }
+
+  .inline-link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    word-break: break-word;
+  }
+
+  .inline-link:hover {
+    color: var(--color-accent-hover);
+  }
+
+  .contact-hours {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
   }
 
   .contact-strong {

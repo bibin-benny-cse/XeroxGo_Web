@@ -1,6 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import { POLICY_LINKS, getEffectiveDateLabel } from '../config/business';
+import { POLICY_LINKS, getEffectiveDate } from '../config/business';
 
 export interface TocItem {
   readonly id: string;
@@ -15,7 +15,7 @@ interface Props {
 
 const { title, description, toc } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
-const effectiveDate = getEffectiveDateLabel();
+const effectiveDate = getEffectiveDate();
 ---
 
 <BaseLayout title={title} description={description}>
@@ -24,9 +24,13 @@ const effectiveDate = getEffectiveDateLabel();
       <div class="policy-header__inner">
         <p class="eyebrow">Legal</p>
         <h1 class="policy-title">{title}</h1>
-        <p class="policy-effective">
-          <strong>Effective date:</strong> {effectiveDate}
-        </p>
+        {
+          effectiveDate && (
+            <p class="policy-effective">
+              <strong>Effective date:</strong> {effectiveDate}
+            </p>
+          )
+        }
       </div>
     </header>
 

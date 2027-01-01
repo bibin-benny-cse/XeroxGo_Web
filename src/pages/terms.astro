@@ -4,214 +4,230 @@ import type { TocItem } from '../layouts/PolicyLayout.astro';
 import { BUSINESS_CONFIG } from '../config/business';
 
 const toc: readonly TocItem[] = [
-  { id: 'service-description', label: '1. Service description' },
-  { id: 'customer-responsibilities', label: '2. Customer responsibilities' },
-  { id: 'document-preparation', label: '3. Document preparation' },
-  { id: 'print-tokens', label: '4. Print tokens' },
-  { id: 'pricing', label: '5. Pricing' },
-  { id: 'payments', label: '6. Payments' },
-  { id: 'service-delivery', label: '7. Service delivery' },
-  { id: 'cancellations-refunds', label: '8. Cancellations and refunds' },
-  { id: 'service-availability', label: '9. Service availability' },
-  { id: 'intellectual-property', label: '10. Intellectual property' },
-  { id: 'privacy', label: '11. Privacy' },
-  { id: 'service-issues', label: '12. Service issues' },
-  { id: 'changes', label: '13. Changes to these terms' },
-  { id: 'governing-law', label: '14. Governing law' },
-  { id: 'contact', label: '15. Contact' },
+  { id: 'merchant-identity', label: '1. Merchant identity' },
+  { id: 'service-description', label: '2. Service & workflow' },
+  { id: 'customer-responsibilities', label: '3. Customer responsibilities' },
+  { id: 'supported-formats', label: '4. Supported formats & preparation' },
+  { id: 'orders-preferences', label: '5. Order creation & preferences' },
+  { id: 'pricing', label: '6. Pricing' },
+  { id: 'print-tokens', label: '7. Print token usage' },
+  { id: 'payments', label: '8. Payment verification' },
+  { id: 'collection-receipts', label: '9. Collection & digital receipts' },
+  { id: 'service-availability', label: '10. Availability & interruptions' },
+  { id: 'cancellations-refunds', label: '11. Cancellation & refunds' },
+  { id: 'privacy', label: '12. Privacy & document handling' },
+  { id: 'intellectual-property', label: '13. Intellectual property' },
+  { id: 'grievance', label: '14. Grievance redressal' },
+  { id: 'governing-law', label: '15. Applicable law & updates' },
+  { id: 'contact', label: '16. Contact' },
 ];
 ---
 
 <PolicyLayout
   title="Terms and Conditions"
-  description="Terms and Conditions governing the use of XeroxGo websites, applications and self-service printing services."
+  description="Terms and Conditions governing the use of XeroxGo websites, customer portal and self-service printing services owned and operated by Bibin Benny."
   toc={toc}
 >
   <p class="policy-intro">
-    These Terms and Conditions govern the use of XeroxGo websites, applications and
-    self-service printing services operated by {BUSINESS_CONFIG.legalMerchantName} under the{' '}
-    {BUSINESS_CONFIG.brandName} brand.
+    {BUSINESS_CONFIG.ownershipStatement} These Terms and Conditions govern your use of the
+    XeroxGo business website, the separate customer document-upload portal and self-service
+    printing kiosks. On {BUSINESS_CONFIG.payments.provider}, this business is registered under
+    the business and brand name <strong>{BUSINESS_CONFIG.razorpayRegisteredBusinessName}</strong>.
+  </p>
+  <p class="policy-intro">
+    This business website is informational only. All printing payments are intended to take
+    place at the physical XeroxGo kiosk.
   </p>
 
+  <section id="merchant-identity">
+    <h2>1. Merchant identity and business ownership</h2>
+    <p>
+      {BUSINESS_CONFIG.brandName} is a customer-facing trading brand owned and operated by{' '}
+      <strong>{BUSINESS_CONFIG.legalMerchantName}</strong>, a sole proprietor based at{' '}
+      {BUSINESS_CONFIG.businessAddress}. {BUSINESS_CONFIG.brandName} is not a separately
+      incorporated company.
+    </p>
+  </section>
+
   <section id="service-description">
-    <h2>1. Service description</h2>
+    <h2>2. Service description and printing workflow</h2>
     <p>
-      XeroxGo provides automated document printing through self-service printing vending
-      machines.
+      XeroxGo provides automated, self-service A4 black-and-white document printing through
+      physical vending kiosks. The standard customer workflow is:
     </p>
-    <p>
-      Customers may upload supported documents, configure printing preferences, review
-      estimated charges, obtain a unique print token and complete payment at a XeroxGo kiosk.
-    </p>
+    <ol class="policy-steps">
+      <li>Upload documents through the separate customer portal.</li>
+      <li>Preview documents and customise print preferences.</li>
+      <li>Review the order and receive a unique print token.</li>
+      <li>Enter the token at the physical kiosk.</li>
+      <li>Review the backend-calculated payable amount.</li>
+      <li>Scan the dynamic UPI payment QR code.</li>
+      <li>Complete payment.</li>
+      <li>Printing begins after successful payment verification.</li>
+      <li>Collect documents from the kiosk and access the digital receipt.</li>
+    </ol>
   </section>
 
   <section id="customer-responsibilities">
-    <h2>2. Customer responsibilities</h2>
+    <h2>3. Customer responsibilities and lawful use</h2>
     <p>
       Customers are responsible for ensuring that uploaded documents are intended for printing
-      and that they possess the necessary rights or permissions to reproduce the material.
+      and that they hold all required rights or permissions to reproduce the material.
     </p>
     <p>
       The service must not be used for unlawful activities, unauthorised reproduction,
-      fraudulent transactions or interference with XeroxGo equipment and software.
+      fraudulent transactions or interference with XeroxGo equipment, networks or software.
     </p>
   </section>
 
-  <section id="document-preparation">
-    <h2>3. Document preparation</h2>
+  <section id="supported-formats">
+    <h2>4. Supported file formats and document preparation</h2>
     <p>
-      Customers are responsible for reviewing their uploaded documents, page selections, copies
-      and other printing preferences before confirming an order.
-    </p>
-    <p>
-      Office documents and other supported files may be converted into print-ready formats.
-      Customers should verify the available document preview before proceeding.
+      Only file formats actively supported on the customer upload portal are accepted for
+      printing. Office documents and supported files may be converted into print-ready PDF
+      format. Customers should review the available preview before confirming an order.
     </p>
   </section>
 
-  <section id="print-tokens">
-    <h2>4. Print tokens</h2>
-    <p>A print token identifies the associated printing order.</p>
+  <section id="orders-preferences">
+    <h2>5. Order creation and print preferences</h2>
     <p>
-      Customers should keep their tokens confidential and avoid sharing them with unauthorised
-      persons.
-    </p>
-    <p>
-      Tokens are subject to the order validity and expiry conditions implemented by XeroxGo and
-      communicated to the customer.
+      Customers must carefully review uploaded files, page ranges, copies, single-sided or
+      double-sided selection and pages-per-sheet preferences before placing an order.
     </p>
   </section>
 
   <section id="pricing">
-    <h2>5. Pricing</h2>
+    <h2>6. Pricing</h2>
     <p>
-      Printing charges are calculated according to the selected printing preferences. Refer to
-      our <a href="/pricing">Pricing page</a> for current A4 black-and-white rates.
+      Printing charges are denominated in {BUSINESS_CONFIG.payments.currency} with ₹0
+      additional service charges. Current rates are published on the{' '}
+      <a href="/pricing">Pricing page</a>.
     </p>
     <p>
-      The final payable amount is displayed before payment completion at the physical kiosk.
+      The backend-calculated amount is authoritative. The exact payable amount is displayed at
+      the physical kiosk before payment.
     </p>
+  </section>
+
+  <section id="print-tokens">
+    <h2>7. Print token usage</h2>
     <p>
-      Any applicable charges or taxes are disclosed before the customer confirms payment.
+      Each submitted order is assigned a unique print token used to retrieve the order at the
+      physical kiosk. Keep your token confidential and do not share it with unauthorised
+      persons. Token validity conditions are communicated during order placement.
     </p>
   </section>
 
   <section id="payments">
-    <h2>6. Payments</h2>
+    <h2>8. Payment verification</h2>
     <p>
-      Payments are processed digitally using {BUSINESS_CONFIG.payments.provider} and its
-      associated payment infrastructure.
-    </p>
-    <p>Printing is authorised only after the system verifies successful payment.</p>
-    <p>
-      XeroxGo does not require customers to disclose confidential banking credentials.
-    </p>
-  </section>
-
-  <section id="service-delivery">
-    <h2>7. Service delivery</h2>
-    <p>
-      Printed documents are made available through the paper outlet of the selected XeroxGo
-      kiosk.
+      Payments are processed through {BUSINESS_CONFIG.payments.provider} via fixed-amount,
+      single-use {BUSINESS_CONFIG.payments.method} codes displayed at the physical kiosk, under
+      the registered merchant name{' '}
+      <strong>{BUSINESS_CONFIG.razorpayRegisteredBusinessName}</strong>.
     </p>
     <p>
-      Printing normally begins after successful payment verification, subject to machine
-      availability and technical conditions.
-    </p>
-    <p>
-      XeroxGo does not provide shipping or home delivery under its self-service kiosk model.
+      Printing is authorised only after the system verifies successful payment. Uploading
+      documents through the web portal does not require payment.
     </p>
   </section>
 
-  <section id="cancellations-refunds">
-    <h2>8. Cancellations and refunds</h2>
+  <section id="collection-receipts">
+    <h2>9. Physical collection and digital receipts</h2>
     <p>
-      Unpaid order cancellation, failed printing, duplicate payments and other refund requests
-      are governed by the{' '}
-      <a href="/refunds">Cancellation and Refund Policy</a>.
+      Printed documents are collected directly from the paper outlet of the physical kiosk.
+      Home delivery and shipping are not offered.
     </p>
     <p>
-      Nothing in these Terms and Conditions restricts rights or remedies available to consumers
-      under applicable law.
+      A {BUSINESS_CONFIG.payments.receiptMethod.toLowerCase()} is made available for completed
+      paid orders.
     </p>
   </section>
 
   <section id="service-availability">
-    <h2>9. Service availability</h2>
+    <h2>10. Service availability and technical interruptions</h2>
+    <p>{BUSINESS_CONFIG.productCapabilities.availabilityClause}</p>
     <p>
-      Service availability may depend on the installation location, operating hours, electricity
-      supply, network connectivity, equipment condition and availability of printing
-      consumables.
+      For the planned initial kiosk at {BUSINESS_CONFIG.kioskLocation.shortLabel}, planned
+      operating hours are {BUSINESS_CONFIG.kioskLocation.operatingHours},{' '}
+      {BUSINESS_CONFIG.kioskLocation.availabilityNote.toLowerCase()}
     </p>
     <p>
-      XeroxGo may temporarily suspend services for maintenance, technical issues or safety
-      reasons.
+      Service may be temporarily interrupted by power outages, network issues, maintenance,
+      consumable replenishment or technical faults.
     </p>
   </section>
 
-  <section id="intellectual-property">
-    <h2>10. Intellectual property</h2>
+  <section id="cancellations-refunds">
+    <h2>11. Cancellation and refunds</h2>
     <p>
-      The XeroxGo branding, website, software and original product designs are owned by or
-      licensed to their respective rights holders.
-    </p>
-    <p>Customers retain their existing rights over documents uploaded for printing.</p>
-    <p>
-      Uploading a document authorises XeroxGo to process it only for providing the requested
-      service and related authorised purposes.
+      Unpaid orders, failed prints, duplicate payments and refund timelines are governed by the{' '}
+      <a href="/refunds">Cancellation and Refund Policy</a>. Nothing in these Terms restricts
+      rights available to consumers under applicable law.
     </p>
   </section>
 
   <section id="privacy">
-    <h2>11. Privacy</h2>
+    <h2>12. Privacy and document handling</h2>
     <p>
-      Customer documents and personal information are handled in accordance with the{' '}
-      <a href="/privacy">XeroxGo Privacy Policy</a>.
+      Uploaded documents and personal or transaction information are handled in accordance with
+      the <a href="/privacy">XeroxGo Privacy Policy</a>.
     </p>
   </section>
 
-  <section id="service-issues">
-    <h2>12. Service issues</h2>
+  <section id="intellectual-property">
+    <h2>13. Intellectual property</h2>
     <p>
-      Customers experiencing payment or printing failures should contact XeroxGo with the
-      applicable order and transaction references.
-    </p>
-    <p>
-      XeroxGo will assess the issue and provide an appropriate remedy according to its policies
-      and applicable consumer protection requirements.
+      The XeroxGo website, software and original product designs are owned by{' '}
+      {BUSINESS_CONFIG.legalMerchantName} or licensed from their respective rights holders.
+      Customers retain ownership of uploaded documents and authorise processing solely to
+      fulfil the requested print service.
     </p>
   </section>
 
-  <section id="changes">
-    <h2>13. Changes to these terms</h2>
+  <section id="grievance">
+    <h2>14. Grievance redressal</h2>
     <p>
-      XeroxGo may update these Terms and Conditions when its services or legal obligations
-      change.
-    </p>
-    <p>
-      Revised terms will be published on the business website. Changes will not
-      retrospectively reduce rights arising from completed transactions.
+      Service, payment or privacy grievances may be raised with{' '}
+      <strong>{BUSINESS_CONFIG.grievanceContact.name}</strong> ({BUSINESS_CONFIG.grievanceContact.designation})
+      using the contact details below. Customer support operates from{' '}
+      {BUSINESS_CONFIG.supportOperatingHours}.
     </p>
   </section>
 
   <section id="governing-law">
-    <h2>14. Governing law</h2>
-    <p>These Terms and Conditions are governed by the applicable laws of India.</p>
+    <h2>15. Applicable law, consumer rights and policy updates</h2>
     <p>
-      Customers retain access to competent consumer grievance and dispute resolution mechanisms
-      under applicable law.
+      These Terms and Conditions are governed by the applicable laws of India. Customers retain
+      all remedies available under Indian consumer protection law.
+    </p>
+    <p>
+      XeroxGo may update these Terms when services or legal obligations change. Updated terms
+      are published on this website and do not retroactively reduce rights arising from
+      completed transactions.
     </p>
   </section>
 
   <section id="contact">
-    <h2>15. Contact</h2>
+    <h2>16. Contact</h2>
     <ul class="policy-contact-list">
       <li>
-        <strong>Service operator:</strong> {BUSINESS_CONFIG.legalMerchantName}, Sole Proprietor,
-        trading as {BUSINESS_CONFIG.brandName}.
+        <strong>Trading brand:</strong> {BUSINESS_CONFIG.brandName}
       </li>
       <li>
-        <strong>Business location:</strong> {BUSINESS_CONFIG.businessLocation}.
+        <strong>Legal merchant / Razorpay registered business &amp; brand name:</strong>{' '}
+        {BUSINESS_CONFIG.legalMerchantName} ({BUSINESS_CONFIG.businessConstitution})
+      </li>
+      <li>
+        <strong>Registered business address:</strong> {BUSINESS_CONFIG.businessAddress}
+      </li>
+      <li>
+        <strong>Planned initial kiosk location:</strong> {BUSINESS_CONFIG.kioskLocation.shortLabel} (Hours:{' '}
+        {BUSINESS_CONFIG.kioskLocation.operatingHours})
+      </li>
+      <li>
+        <strong>Customer support hours:</strong> {BUSINESS_CONFIG.supportOperatingHours}
       </li>
       <li>
         <strong>Email:</strong>{' '}
@@ -224,3 +240,14 @@ const toc: readonly TocItem[] = [
     </ul>
   </section>
 </PolicyLayout>
+
+<style>
+  .policy-steps {
+    margin-top: 0.75rem;
+    padding-left: 1.35rem;
+    list-style: decimal;
+    display: grid;
+    gap: 0.45rem;
+    color: var(--color-text-secondary);
+  }
+</style>

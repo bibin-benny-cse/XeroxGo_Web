@@ -7,26 +7,23 @@ import { BUSINESS_CONFIG } from '../config/business';
 
 <BaseLayout
   title="About Us"
-  description="About XeroxGo, a student-led automated self-service printing startup from Kannur, Kerala."
+  description="About XeroxGo, a self-service printing brand owned and operated by Bibin Benny, a sole proprietor based in Kasaragod, Kerala, India."
 >
   <section class="about-hero">
     <div class="container about-hero__grid">
       <div class="about-hero__copy">
         <p class="eyebrow">About XeroxGo</p>
         <h1 class="display-title">Printing, reimagined.</h1>
-        <p class="lead">
-          XeroxGo is a student-led technology startup from Kerala developing automated
-          self-service printing solutions designed to make everyday document printing simpler,
-          faster and more accessible.
+        <p class="lead">{BUSINESS_CONFIG.ownershipStatement}</p>
+        <p class="prose-muted">
+          XeroxGo is a technology-enabled printing service designed to simplify everyday
+          document printing through smartphone-based uploads, customisable print preferences,
+          token-based order retrieval and cashless payments.
         </p>
         <p class="prose-muted">
-          Our printing vending machine brings document uploading, customisable printing
-          preferences, digital payments and automatic printing together in a convenient
-          self-service experience.
-        </p>
-        <p class="prose-muted">
-          Customers can prepare their documents using a smartphone, receive a unique print
-          token, complete payment at the XeroxGo kiosk and collect their printed documents.
+          Customers prepare documents on the separate upload portal, receive a unique print
+          token, review the payable amount at the physical kiosk, pay through a dynamic UPI
+          QR code, collect printed sheets and access a digital receipt.
         </p>
       </div>
 
@@ -68,10 +65,10 @@ import { BUSINESS_CONFIG } from '../config/business';
 
   <section class="section section--bordered" aria-labelledby="different-heading">
     <div class="container stack-lg">
-      <h2 id="different-heading" class="section-title">What makes XeroxGo different</h2>
+      <h2 id="different-heading" class="section-title">What XeroxGo offers</h2>
       <ul class="feature-list">
         {
-          BUSINESS_CONFIG.customerFeatures.map((feature) => (
+          BUSINESS_CONFIG.aboutHighlights.map((feature) => (
             <li class="feature-list__item">{feature}.</li>
           ))
         }
@@ -79,16 +76,20 @@ import { BUSINESS_CONFIG } from '../config/business';
     </div>
   </section>
 
-  <section class="section section--surface-primary section--bordered" aria-labelledby="kerala-heading">
+  <section class="section section--surface-primary section--bordered" aria-labelledby="deployment-heading">
     <div class="container--narrow stack-md">
-      <p class="eyebrow">Built in Kerala</p>
-      <h2 id="kerala-heading" class="section-title">Student-led innovation from Kannur.</h2>
+      <p class="eyebrow">Planned initial deployment</p>
+      <h2 id="deployment-heading" class="section-title">Built in Kerala.</h2>
       <p class="prose-muted">
-        XeroxGo represents student-led innovation and entrepreneurship, developed to address
-        practical challenges associated with everyday document printing.
+        XeroxGo is currently in its {BUSINESS_CONFIG.businessStatus.toLowerCase()} stage.
+        Our planned initial deployment location is{' '}
+        <strong>{BUSINESS_CONFIG.kioskLocation.shortLabel}</strong>.
       </p>
       <p class="prose-muted">
-        Our initial kiosk location is {BUSINESS_CONFIG.kioskLocation.shortLabel}.
+        Planned operating hours at this location are{' '}
+        <strong>{BUSINESS_CONFIG.kioskLocation.operatingHours}</strong>,{' '}
+        {BUSINESS_CONFIG.kioskLocation.availabilityNote.toLowerCase()} This kiosk operating
+        site is separate from the proprietor&apos;s registered address in Kasaragod.
       </p>
     </div>
   </section>
@@ -98,20 +99,40 @@ import { BUSINESS_CONFIG } from '../config/business';
       <h2 id="biz-info-heading" class="section-title">Business information</h2>
       <dl class="info-list">
         <div class="info-list__row">
-          <dt>Business name</dt>
+          <dt>Customer-facing trading brand</dt>
           <dd>{BUSINESS_CONFIG.brandName}</dd>
         </div>
         <div class="info-list__row">
-          <dt>Proprietor</dt>
+          <dt>Legal merchant name</dt>
           <dd>{BUSINESS_CONFIG.legalMerchantName}</dd>
+        </div>
+        <div class="info-list__row">
+          <dt>Razorpay registered business &amp; brand name</dt>
+          <dd>{BUSINESS_CONFIG.razorpayRegisteredBusinessName}</dd>
         </div>
         <div class="info-list__row">
           <dt>Business constitution</dt>
           <dd>{BUSINESS_CONFIG.businessConstitution}</dd>
         </div>
         <div class="info-list__row">
-          <dt>Business location</dt>
-          <dd>{BUSINESS_CONFIG.businessLocation}</dd>
+          <dt>Registered business address</dt>
+          <dd>{BUSINESS_CONFIG.businessAddress}</dd>
+        </div>
+        <div class="info-list__row">
+          <dt>Planned initial kiosk location</dt>
+          <dd>{BUSINESS_CONFIG.kioskLocation.shortLabel}</dd>
+        </div>
+        <div class="info-list__row">
+          <dt>Business status</dt>
+          <dd>{BUSINESS_CONFIG.businessStatus}</dd>
+        </div>
+        <div class="info-list__row">
+          <dt>GST registration</dt>
+          <dd>{BUSINESS_CONFIG.gstRegistered ? BUSINESS_CONFIG.gstin : 'Not registered'}</dd>
+        </div>
+        <div class="info-list__row">
+          <dt>Udyam registration</dt>
+          <dd>{BUSINESS_CONFIG.udyamRegistered ? 'Registered' : 'Not registered'}</dd>
         </div>
       </dl>
     </div>
@@ -253,5 +274,12 @@ import { BUSINESS_CONFIG } from '../config/business';
     font-size: var(--text-base);
     font-weight: var(--font-weight-medium);
     color: var(--color-text-primary);
+    text-align: left;
+  }
+
+  @media (min-width: 560px) {
+    .info-list__row dd {
+      text-align: right;
+    }
   }
 </style>

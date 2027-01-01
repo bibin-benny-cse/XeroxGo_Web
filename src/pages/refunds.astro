@@ -4,163 +4,125 @@ import type { TocItem } from '../layouts/PolicyLayout.astro';
 import { BUSINESS_CONFIG } from '../config/business';
 
 const toc: readonly TocItem[] = [
-  { id: 'cancellation-before-payment', label: '1. Cancellation before payment' },
-  { id: 'cancellation-after-payment', label: '2. Cancellation after payment' },
-  { id: 'complete-failure', label: '3. Complete printing failure' },
-  { id: 'partial-failure', label: '4. Partial printing failure' },
-  { id: 'defective-printing', label: '5. Defective printing' },
-  { id: 'duplicate-payments', label: '6. Duplicate payments' },
-  { id: 'incorrect-selections', label: '7. Incorrect customer selections' },
-  { id: 'failed-pending-payments', label: '8. Failed or pending payments' },
-  { id: 'automatic-refunds', label: '9. Automatic refund processing' },
-  { id: 'credit-timeline', label: '10. Refund credit timeline' },
-  { id: 'refund-assistance', label: '11. Refund assistance' },
-  { id: 'contact', label: '12. Contact' },
+  { id: 'before-payment', label: '1. Before payment' },
+  { id: 'completely-failed', label: '2. Completely failed paid jobs' },
+  { id: 'partially-completed', label: '3. Partially completed jobs' },
+  { id: 'defective-printouts', label: '4. Incorrect or defective printouts' },
+  { id: 'duplicate-payments', label: '5. Duplicate payments' },
+  { id: 'successful-orders', label: '6. Successful orders' },
+  { id: 'refund-timeline', label: '7. Refund timeline' },
+  { id: 'support-grievance', label: '8. Support & grievance contact' },
 ];
 ---
 
 <PolicyLayout
   title="Cancellation and Refund Policy"
-  description="Cancellation eligibility, printing failures, duplicate payments and refund processing terms for XeroxGo."
+  description="Cancellation eligibility, failed print resolutions, duplicate payment handling and refund timelines for XeroxGo."
   toc={toc}
 >
   <p class="policy-intro">
-    XeroxGo aims to provide a reliable self-service printing experience. This policy
-    describes cancellation eligibility, printing failures and refund processing.
+    {BUSINESS_CONFIG.ownershipStatement} Payments are designed to be processed through{' '}
+    {BUSINESS_CONFIG.payments.provider} under the registered business and brand name{' '}
+    <strong>{BUSINESS_CONFIG.razorpayRegisteredBusinessName}</strong>. This policy describes
+    cancellation eligibility and how refunds are handled once live payment integration is
+    active.
   </p>
 
-  <section id="cancellation-before-payment">
-    <h2>1. Cancellation before payment</h2>
-    <p>Customers may cancel an unpaid print order without incurring printing charges.</p>
+  <section id="before-payment">
+    <h2>1. Before payment</h2>
     <p>
-      Unpaid orders that expire are automatically cancelled according to the applicable order
-      validity period.
+      Customers may cancel or abandon unpaid print jobs at any time without any charges.
+      Uploading documents to the portal does not trigger a payment.
     </p>
   </section>
 
-  <section id="cancellation-after-payment">
-    <h2>2. Cancellation after payment</h2>
-    <p>Printing normally begins automatically after successful payment verification.</p>
-    <p>Cancellation after payment may be possible if printing has not commenced.</p>
+  <section id="completely-failed">
+    <h2>2. Completely failed paid jobs</h2>
     <p>
-      Once printing has commenced, cancellation may no longer be possible, subject to the
-      customer&apos;s applicable legal rights.
+      If payment succeeds but no printing service is delivered due to a XeroxGo kiosk, software
+      or service failure, the customer is eligible for a full refund.
+    </p>
+    <p>
+      Automatic full refunds are the intended implementation once live payment integration and
+      failure-detection verification are completed. Until automated refunds are verified in
+      live operation, verified failed jobs are handled directly through customer support.
     </p>
   </section>
 
-  <section id="complete-failure">
-    <h2>3. Complete printing failure</h2>
+  <section id="partially-completed">
+    <h2>3. Partially completed jobs</h2>
     <p>
-      If payment is successfully received but printing fails due to a XeroxGo hardware,
-      software or service issue, the customer is eligible for a full refund or an appropriate
-      replacement print service.
+      Where only part of a paid order is printed due to a service interruption or equipment
+      fault, XeroxGo will provide an appropriate resolution such as completing or reprinting the
+      remaining pages or refunding the undelivered portion after verification.
     </p>
   </section>
 
-  <section id="partial-failure">
-    <h2>4. Partial printing failure</h2>
+  <section id="defective-printouts">
+    <h2>4. Incorrect or defective printouts</h2>
     <p>
-      If only part of a paid order is successfully printed due to a XeroxGo service failure,
-      the customer is eligible for an appropriate partial refund or replacement printing for
-      the affected portion.
-    </p>
-    <p>
-      The refund calculation will reflect the undelivered or defective portion of the paid
-      order.
-    </p>
-  </section>
-
-  <section id="defective-printing">
-    <h2>5. Defective printing</h2>
-    <p>
-      Printing defects attributable to the XeroxGo machine or its systems are eligible for an
-      appropriate refund or replacement printing.
+      For validated service failures resulting in defective or incorrect output attributable to
+      the XeroxGo kiosk, customers may request an appropriate correction, reprint or refund.
     </p>
   </section>
 
   <section id="duplicate-payments">
-    <h2>6. Duplicate payments</h2>
+    <h2>5. Duplicate payments</h2>
     <p>
-      Verified duplicate payments associated with the same print order are eligible for a
-      refund of the excess amount.
+      Confirmed duplicate payments made for the same print order are eligible for an
+      appropriate refund of the excess captured amount after reconciliation with{' '}
+      {BUSINESS_CONFIG.payments.provider}.
     </p>
   </section>
 
-  <section id="incorrect-selections">
-    <h2>7. Incorrect customer selections</h2>
+  <section id="successful-orders">
+    <h2>6. Successful orders</h2>
     <p>
-      Refunds are generally not applicable when an order has been printed correctly according
-      to the documents and printing settings confirmed by the customer.
-    </p>
-    <p>
-      This does not affect statutory consumer rights or remedies for defective services.
+      Successfully fulfilled printing services completed according to the customer&apos;s
+      confirmed preferences generally cannot be cancelled after completion, without prejudice
+      to applicable consumer protection rights.
     </p>
   </section>
 
-  <section id="failed-pending-payments">
-    <h2>8. Failed or pending payments</h2>
+  <section id="refund-timeline">
+    <h2>7. Refund timeline</h2>
     <p>
-      If an amount is debited but payment confirmation is not received, the transaction must be
-      reconciled with the payment provider.
+      Eligible refunds are intended to be initiated within{' '}
+      <strong>
+        {BUSINESS_CONFIG.policyCommitments.proposedRefundInitiationBusinessDays} business days
+      </strong>{' '}
+      after the relevant failure or duplicate payment is confirmed.
     </p>
     <p>
-      Where payment has not been successfully captured, reversal of the deducted amount may
-      depend on the payment provider and the customer&apos;s bank.
-    </p>
-    <p>
-      Customers should avoid making repeated payments while a transaction remains unresolved.
-    </p>
-  </section>
-
-  <section id="automatic-refunds">
-    <h2>9. Automatic refund processing</h2>
-    <p>
-      XeroxGo is designed to automatically initiate eligible refunds when its systems detect
-      and verify qualifying printing failures.
-    </p>
-    <p>
-      Cases that cannot be resolved automatically may require manual review by customer
-      support.
-    </p>
-    <p>
-      Approved refunds will be initiated within{' '}
-      {BUSINESS_CONFIG.policyCommitments.proposedRefundInitiationBusinessDays} business days
-      following verification of eligibility.
+      Refunds are ordinarily returned to the original payment source. Initiation by XeroxGo is
+      separate from the time your bank or payment provider takes to credit the funds.{' '}
+      {BUSINESS_CONFIG.payments.refundCreditGuidance} Actual credit timing depends on the
+      customer&apos;s bank and is not guaranteed as a fixed duration by XeroxGo.
     </p>
   </section>
 
-  <section id="credit-timeline">
-    <h2>10. Refund credit timeline</h2>
+  <section id="support-grievance">
+    <h2>8. Customer support and grievance redressal</h2>
     <p>
-      Refunds are returned to the original payment method through the applicable payment
-      processing system.
+      When requesting assistance with a failed order, duplicate payment or refund, please share
+      your order reference or token, payment transaction reference (if available), kiosk
+      location, date and approximate time of the transaction. Never share your UPI PIN, OTP or
+      banking password.
     </p>
-    <p>
-      The time required for the amount to appear in the customer&apos;s account depends on{' '}
-      {BUSINESS_CONFIG.payments.provider}, the payment method and the customer&apos;s financial
-      institution.
-    </p>
-    <p>
-      Normal refunds may take approximately five to seven business days after initiation, and
-      processing times may vary.
-    </p>
-  </section>
-
-  <section id="refund-assistance">
-    <h2>11. Refund assistance</h2>
-    <p>
-      Customers requiring refund assistance may contact XeroxGo using the published customer
-      support information.
-    </p>
-    <p>
-      Please provide the order reference, applicable payment reference, kiosk location,
-      transaction date and details of the issue.
-    </p>
-  </section>
-
-  <section id="contact">
-    <h2>12. Contact</h2>
     <ul class="policy-contact-list">
+      <li>
+        <strong>Grievance Officer:</strong> {BUSINESS_CONFIG.grievanceContact.name},{' '}
+        {BUSINESS_CONFIG.grievanceContact.designation}
+      </li>
+      <li>
+        <strong>Trading brand:</strong> {BUSINESS_CONFIG.brandName} ({BUSINESS_CONFIG.businessConstitution})
+      </li>
+      <li>
+        <strong>Registered business address:</strong> {BUSINESS_CONFIG.businessAddress}
+      </li>
+      <li>
+        <strong>Customer support hours:</strong> {BUSINESS_CONFIG.supportOperatingHours}
+      </li>
       <li>
         <strong>Email:</strong>{' '}
         <a href={`mailto:${BUSINESS_CONFIG.supportEmail}`}>{BUSINESS_CONFIG.supportEmail}</a>
@@ -168,10 +130,6 @@ const toc: readonly TocItem[] = [
       <li>
         <strong>Phone:</strong>{' '}
         <a href={BUSINESS_CONFIG.supportPhoneHref}>{BUSINESS_CONFIG.supportPhone}</a>
-      </li>
-      <li>
-        <strong>Business operator:</strong> {BUSINESS_CONFIG.legalMerchantName}, Sole Proprietor
-        of {BUSINESS_CONFIG.brandName}.
       </li>
     </ul>
     <p>

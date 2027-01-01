@@ -1,12 +1,15 @@
 /**
  * Centralised XeroxGo business, product, policy, and navigation configuration.
  *
+ * Authoritative source for all merchant disclosures, operating schedules,
+ * pricing rates, supported formats, and policy parameters.
+ *
  * Rules:
- * - Only store confirmed public-facing information.
- * - Unconfirmed legal and operational fields remain `null` and are tracked
- *   in `publicationBlockers` rather than fabricated on live pages.
+ * - Never invent house names, building numbers, GSTINs, Udyam numbers,
+ *   statutory retention durations, or unverified commercial claims.
+ * - Track remaining verification items in `publicationBlockers`.
  * - Never store internal hardware specs, component vendors, architecture
- *   details, manufacturing steps, API keys, or financial projections here.
+ *   details, manufacturing costs, API keys, or financial projections here.
  */
 
 export interface PrintingRate {
@@ -22,11 +25,21 @@ export interface PrintingRate {
 }
 
 export interface GrievanceContact {
-  readonly name: string | null;
-  readonly designation: string | null;
-  readonly email: string | null;
-  readonly phone: string | null;
+  readonly name: string;
+  readonly designation: string;
+  readonly email: string;
+  readonly phone: string;
+  readonly phoneHref: string;
   readonly responseTimeline: string | null;
+}
+
+export interface LocationSchedule {
+  readonly id: string;
+  readonly name: string;
+  readonly address: string;
+  readonly operatingHours: string;
+  readonly availabilityNote: string;
+  readonly status: 'Planned initial deployment' | 'Active';
 }
 
 export interface PublicationBlocker {
@@ -69,7 +82,10 @@ export const BUSINESS_CONFIG = {
   brandName: 'XeroxGo',
   tagline: 'Automated self-service document printing.',
   description:
-    'XeroxGo is a student-led technology startup from Kerala developing automated self-service printing solutions designed to make everyday document printing simpler, faster and more accessible.',
+    'XeroxGo is a self-service printing brand owned and operated by Bibin Benny, a sole proprietor based in Kasaragod, Kerala, India.',
+  tradingBrandStatement: 'XeroxGo is owned and operated by Bibin Benny.',
+  ownershipStatement:
+    'XeroxGo is a self-service printing brand owned and operated by Bibin Benny, a sole proprietor based in Kasaragod, Kerala, India.',
 
   positioning: {
     firstInKeralaClaimVerified: false,
@@ -79,51 +95,95 @@ export const BUSINESS_CONFIG = {
       "Kerala's first high-speed self-service laser printing vending machine.",
   },
 
-  // Confirmed merchant details (Phase 4)
+  // Confirmed merchant details matching Razorpay registration
   legalMerchantName: 'Bibin Benny',
+  razorpayRegisteredBusinessName: 'Bibin Benny',
+  razorpayRegisteredBrandName: 'Bibin Benny',
   businessConstitution: 'Sole proprietorship',
-  businessLocation: 'Kannur, Kerala, India',
+  businessStatus: 'Pre-launch, awaiting payment integration',
+  businessLocation: 'Kasaragod, Kerala, India',
+  businessAddress: 'Chittarikkal P.O., Kasaragod, Kerala – 671326, India',
+  businessAddressLines: [
+    'Chittarikkal P.O., Kasaragod',
+    'Kerala – 671326, India',
+  ] as readonly string[],
+  registeredAddressType: 'Residential address matching Razorpay KYC records',
+  gstRegistered: false,
+  gstin: null as string | null,
+  udyamRegistered: false,
+
+  // Support & grievance details
   supportEmail: 'bibin.benny.cse@gmail.com',
-  supportPhone: '+91 75609 23619',
+  supportPhone: '+91 7560923619',
   supportPhoneHref: 'tel:+917560923619',
+  supportOperatingHours: '8:00 AM – 10:00 PM IST',
   printPortalUrl: 'https://xeroxgo.vercel.app/',
+
+  grievanceContact: {
+    name: 'Bibin Benny',
+    designation: 'Proprietor & Grievance Officer',
+    email: 'bibin.benny.cse@gmail.com',
+    phone: '+91 7560923619',
+    phoneHref: 'tel:+917560923619',
+    responseTimeline: null,
+  } satisfies GrievanceContact,
+
+  // General product capability vs location-specific operating hours
+  productCapabilities: {
+    roundTheClockLabel: '24/7',
+    roundTheClockDescription: 'Designed for round-the-clock operation.',
+    ratedSpeedPpm: 48,
+    ratedSpeedNote: 'Up to 48 pages per minute (rated speed, subject to verification).',
+    availabilityClause:
+      'XeroxGo kiosks are designed for round-the-clock operation. Actual service availability and operating hours may vary depending on installation location, premises accessibility, institutional schedules and maintenance requirements.',
+  },
 
   kioskLocation: {
     name: 'Vimal Jyothi Engineering College',
     locality: 'Chemperi, Kannur, Kerala, India',
-    shortLabel: 'Vimal Jyothi Engineering College, Chemperi, Kerala',
+    shortLabel: 'Vimal Jyothi Engineering College, Chemperi, Kannur, Kerala, India',
+    operatingHours: '8:00 AM – 6:00 PM IST',
+    availabilityNote: 'Subject to campus accessibility, institutional schedules and holidays.',
+    status: 'Planned initial deployment',
   },
+
+  // Scalable array for future location-specific operating schedules
+  locationSchedules: [
+    {
+      id: 'vjec-chemperi',
+      name: 'Vimal Jyothi Engineering College, Chemperi',
+      address: 'Vimal Jyothi Engineering College, Chemperi, Kannur, Kerala, India',
+      operatingHours: '8:00 AM – 6:00 PM IST',
+      availabilityNote: 'Subject to campus accessibility, institutional schedules and holidays.',
+      status: 'Planned initial deployment',
+    },
+  ] satisfies readonly LocationSchedule[],
 
   payments: {
     provider: 'Razorpay',
-    method: 'UPI',
+    method: 'Dynamic UPI QR',
+    receiptMethod: 'Digital receipt',
+    currency: 'INR',
+    additionalServiceChargesInr: 0,
     privacyPolicyUrl: 'https://razorpay.com/privacy/',
+    privacyDisclosure:
+      'Payments are processed through Razorpay. XeroxGo does not collect or store UPI PINs, banking passwords or sensitive payment credentials. Transaction references, payment amounts and payment statuses may be retained for payment verification, reconciliation, refunds, customer support and applicable legal obligations.',
+    refundCreditGuidance:
+      'According to Razorpay’s standard normal refund lifecycle, UPI refunds typically take 2 to 7 working days after initiation to reflect in the customer’s account, depending on banking partners and the customer’s bank.',
   },
 
   policyCommitments: {
     proposedUnpaidRetentionHours: 1,
-    plannedRefundMode: 'Automatic',
+    proposedFailedJobRetentionHours: 24,
+    plannedRefundMode: 'Automatic full refunds (intended implementation)',
     proposedRefundInitiationBusinessDays: 2,
   },
 
-  // Unconfirmed fields (kept null; tracked in publicationBlockers)
-  businessAddress: null as string | null, // Full registered postal address + PIN code
-  supportOperatingHours: null as string | null,
-  gstRegistered: null as boolean | null,
-  gstin: null as string | null,
-  websiteUrl: null as string | null, // Confirmed production domain URL
+  // Domain & publication date (set only once actual production URL / launch date are confirmed)
+  websiteUrl: null as string | null,
   serviceCommencementDate: null as string | null,
-  policyEffectiveDate: null as string | null, // Approved publication date
-  failedOrderRetentionPeriod: null as string | null,
+  policyEffectiveDate: null as string | null,
   transactionRecordRetentionPeriod: null as string | null,
-
-  grievanceContact: {
-    name: null,
-    designation: null,
-    email: null,
-    phone: null,
-    responseTimeline: null,
-  } satisfies GrievanceContact,
 
   printingRates: [
     {
@@ -140,7 +200,8 @@ export const BUSINESS_CONFIG = {
     {
       id: 'a4-bw-double',
       label: 'A4 Black & White — Double-sided',
-      description: 'A4 black-and-white printing on both sides of the paper.',
+      description:
+        'A4 black-and-white printing on both sides of the paper. Final odd page prints single-sided at ₹3.',
       paperSize: 'A4',
       colourMode: 'Black & White',
       sides: 'Double-sided',
@@ -150,19 +211,33 @@ export const BUSINESS_CONFIG = {
     },
   ] satisfies readonly PrintingRate[],
 
+  pricingExamples: [1, 2, 3, 4, 5, 10] as const,
+
+  aboutHighlights: [
+    'High-speed laser printing (rated up to 48 pages per minute, subject to verification)',
+    'Self-service operation designed for round-the-clock use where premises permit',
+    'Affordable, transparent A4 black-and-white pricing with ₹0 additional service charges',
+    'Cashless dynamic UPI QR payments powered by Razorpay',
+    'Privacy-focused document handling',
+    'Multiple supported document formats converted automatically to print-ready PDF',
+    'Token-based order retrieval at the kiosk',
+    'Digital receipts for completed print orders',
+  ] as const,
+
   customerFeatures: [
     'Convenient self-service operation',
     'High-speed black-and-white laser printing',
     'Automatic double-sided printing',
     'Flexible document printing preferences',
-    'Cashless UPI payments',
+    'Cashless dynamic UPI QR payments',
     'Privacy-focused document handling',
     'Transparent printing charges',
+    'Digital receipts',
   ] as const,
 
   privacyAssurances: [
-    'Uploaded documents are used solely for printing and deleted afterwards.',
-    'Card and UPI payment details are never stored by XeroxGo.',
+    'Uploaded documents are processed solely to fulfil your print order.',
+    'UPI PINs, banking passwords and sensitive payment credentials are never collected or stored by XeroxGo.',
   ] as const,
 
   /**
@@ -237,7 +312,7 @@ export const BUSINESS_CONFIG = {
       visual: 'upload',
       title: 'Upload documents',
       description:
-        'Scan the kiosk QR code and upload your documents directly from your smartphone.',
+        'Scan the kiosk QR code or visit the portal and upload your files from your phone.',
       theme: 'dark',
     },
     {
@@ -245,15 +320,15 @@ export const BUSINESS_CONFIG = {
       visual: 'customise',
       title: 'Customise your prints',
       description:
-        'Preview your documents and configure page selection, copies, printing sides and preferences.',
+        'Preview your documents and choose pages, copies, single-sided or double-sided settings.',
       theme: 'light',
     },
     {
       step: 3,
       visual: 'token',
-      title: 'Get your token',
+      title: 'Receive token',
       description:
-        'Review your order, confirm your preferences and receive a unique 4-digit print token.',
+        'Review your order details and receive a unique print token for kiosk retrieval.',
       theme: 'dark',
     },
     {
@@ -261,7 +336,7 @@ export const BUSINESS_CONFIG = {
       visual: 'pay',
       title: 'Enter token & pay',
       description:
-        'Enter your token at the kiosk, review the final amount and pay via the displayed UPI QR.',
+        'Enter your token at the kiosk, review the amount and pay via the dynamic UPI QR.',
       theme: 'light',
     },
     {
@@ -269,56 +344,58 @@ export const BUSINESS_CONFIG = {
       visual: 'collect',
       title: 'Collect your prints',
       description:
-        'Collect your documents after payment verification and printing.',
+        'Printing starts after payment verification. Collect documents and access your digital receipt.',
       theme: 'dark',
     },
   ] satisfies readonly WorkflowStep[],
 
   /**
-   * Remaining items that MUST be confirmed and verified by the business owner
-   * before publishing final legal policies or submitting for Razorpay KYC.
+   * Remaining verification & pre-launch items tracked outside public placeholder text.
    */
   publicationBlockers: [
     {
-      field: 'businessAddress',
-      reason: 'Complete registered business postal address and PIN code not yet supplied.',
-      requiredFor: 'Contact page, legal pages, sample invoice, and Razorpay verification.',
-    },
-    {
-      field: 'grievanceContact',
-      reason: 'Designated grievance representative name, designation, and contact not yet confirmed.',
-      requiredFor: 'Contact page, Privacy Policy, and Indian IT/consumer compliance.',
-    },
-    {
-      field: 'supportOperatingHours',
-      reason: 'Customer support operating hours and response SLA not yet confirmed.',
-      requiredFor: 'Contact page and customer expectations.',
-    },
-    {
-      field: 'gstRegistered / gstin',
-      reason: 'GST registration status and tax-inclusive/exclusive pricing treatment not yet confirmed.',
-      requiredFor: 'Pricing page tax disclosure and final invoice template.',
+      field: 'businessAddress (KYC match)',
+      reason:
+        'Chittarikkal P.O., Kasaragod, Kerala – 671326, India is approved for website display, but verify whether Razorpay KYC records require a specific house name or building number.',
+      requiredFor: 'Exact KYC match during Razorpay merchant website review.',
     },
     {
       field: 'websiteUrl',
-      reason: 'Final production domain URL not yet confirmed.',
-      requiredFor: 'Canonical metadata, sitemap generation, and Razorpay registration.',
+      reason: 'Final production HTTPS domain / live Vercel URL not yet deployed and configured.',
+      requiredFor: 'Canonical URLs, sitemap, robots.txt, and Razorpay verification submission.',
     },
     {
-      field: 'serviceCommencementDate / policyEffectiveDate',
-      reason: 'Confirmed commercial launch date and approved policy effective date not yet set.',
-      requiredFor: 'About page availability claim and legal policy effective dates.',
+      field: 'policyEffectiveDate / serviceCommencementDate',
+      reason: 'Set to the actual initial production publication date and confirmed launch date.',
+      requiredFor: 'Effective dates on legal policies and commercial availability messaging.',
     },
     {
-      field: 'failedOrderRetentionPeriod / transactionRecordRetentionPeriod',
-      reason: 'Exact retention periods for failed paid orders and transaction records not yet confirmed.',
-      requiredFor: 'Privacy Policy verification against backend systems.',
-    },
-    {
-      field: 'technicalCommitments',
+      field: 'gstRegistered (tax review)',
       reason:
-        'Automatic refunds (2 business days), 1-hour unpaid deletion, and post-print deletion must be validated against live backend, queues, and backups.',
-      requiredFor: 'Privacy Policy and Cancellation & Refund Policy sign-off.',
+        'Proprietor confirms GST is not registered; confirm ongoing threshold compliance with an accountant if turnover grows. No GSTIN or exemption claim is published.',
+      requiredFor: 'Tax compliance and invoice accuracy.',
+    },
+    {
+      field: 'transactionRecordRetentionPeriod',
+      reason:
+        'Statutory accounting/tax retention duration for payment and refund records requires legal or accounting confirmation.',
+      requiredFor: 'Privacy Policy recordkeeping accuracy.',
+    },
+    {
+      field: 'backendVerification',
+      reason:
+        'Confirm live backend enforcement of 1-hour unpaid deletion, post-print deletion, 24-hour failed-job deletion, duplicate payment handling, automatic full refunds (2 business days), digital receipts, and exact odd-page duplex / multi-copy calculations.',
+      requiredFor: 'Commercial launch and live payment activation.',
+    },
+    {
+      field: 'operatingDays',
+      reason: 'Specific operating days at Vimal Jyothi Engineering College, Chemperi are not yet confirmed.',
+      requiredFor: 'Complete location schedule details.',
+    },
+    {
+      field: 'ratedSpeedPpm',
+      reason: 'Rated up to 48 pages per minute must be verified against the deployed printing unit before unqualified claims.',
+      requiredFor: 'Product accuracy.',
     },
     {
       field: 'positioning.firstInKeralaClaimVerified',
@@ -356,15 +433,22 @@ export function formatInrRate(amount: number): string {
   return `₹${amount}`;
 }
 
+export function calculateSingleSidedTotal(pages: number): number {
+  return pages * BUSINESS_CONFIG.printingRates[0].amountInr;
+}
+
+export function calculateDoubleSidedTotal(pages: number): number {
+  const doubleRate = BUSINESS_CONFIG.printingRates[1].amountInr;
+  const singleRate = BUSINESS_CONFIG.printingRates[0].amountInr;
+  return Math.floor(pages / 2) * doubleRate + (pages % 2) * singleRate;
+}
+
 export function getPublicPositioningStatement(): string {
   return BUSINESS_CONFIG.positioning.firstInKeralaClaimVerified
     ? BUSINESS_CONFIG.positioning.proposedStatement
     : BUSINESS_CONFIG.positioning.publicStatement;
 }
 
-export function getEffectiveDateLabel(): string {
-  return (
-    BUSINESS_CONFIG.policyEffectiveDate ??
-    'Pending approved publication date (development preview)'
-  );
+export function getEffectiveDate(): string | null {
+  return BUSINESS_CONFIG.policyEffectiveDate;
 }

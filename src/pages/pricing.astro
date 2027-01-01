@@ -1,19 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { BUSINESS_CONFIG, formatInrRate } from '../config/business';
+import {
+  BUSINESS_CONFIG,
+  calculateDoubleSidedTotal,
+  calculateSingleSidedTotal,
+  formatInrRate,
+} from '../config/business';
+
+const examples = BUSINESS_CONFIG.pricingExamples.map((pages) => ({
+  pages,
+  single: calculateSingleSidedTotal(pages),
+  duplex: calculateDoubleSidedTotal(pages),
+}));
 ---
 
 <BaseLayout
   title="Pricing"
-  description="Simple, transparent A4 black-and-white printing rates for XeroxGo self-service printing kiosks."
+  description="Transparent INR pricing for XeroxGo A4 black-and-white self-service printing with ₹0 additional service charges."
 >
   <section class="pricing-hero">
     <div class="container stack-md">
       <p class="eyebrow">Pricing</p>
       <h1 class="display-title">Simple. Transparent. Affordable.</h1>
       <p class="lead">
-        Professional black-and-white document printing with clear pricing and no unnecessary
-        complexity.
+        All prices are in Indian Rupees ({BUSINESS_CONFIG.payments.currency}) with{' '}
+        <strong>{formatInrRate(BUSINESS_CONFIG.payments.additionalServiceChargesInr)} additional service charges</strong>.
       </p>
     </div>
   </section>
@@ -35,6 +46,19 @@ import { BUSINESS_CONFIG, formatInrRate } from '../config/business';
         }
       </div>
 
+      <div class="pricing-meta-strip">
+        <p class="pricing-meta-item">
+          <strong>Additional service charges:</strong>{' '}
+          {formatInrRate(BUSINESS_CONFIG.payments.additionalServiceChargesInr)}
+        </p>
+        <p class="pricing-meta-item">
+          <strong>Currency:</strong> {BUSINESS_CONFIG.payments.currency}
+        </p>
+        <p class="pricing-meta-item">
+          <strong>Upload fee:</strong> {formatInrRate(0)} (no payment required to upload)
+        </p>
+      </div>
+
       <div class="pricing-cta">
         <a
           href={BUSINESS_CONFIG.printPortalUrl}
@@ -49,38 +73,92 @@ import { BUSINESS_CONFIG, formatInrRate } from '../config/business';
     </div>
   </section>
 
-  <section class="section section--surface-primary section--bordered" aria-label="Pricing policies and details">
+  <section class="section section--surface-primary section--bordered" aria-labelledby="examples-heading">
+    <div class="container--narrow stack-md">
+      <h2 id="examples-heading" class="section-title">Per-copy pricing examples</h2>
+      <p class="prose-muted">
+        Odd-page double-sided orders charge ₹3 for the final single-sided sheet.
+      </p>
+
+      <div class="formula-grid">
+        <div class="formula-card">
+          <p class="formula-card__label">Single-sided formula</p>
+          <p class="formula-card__expr">N &times; 3</p>
+        </div>
+        <div class="formula-card">
+          <p class="formula-card__label">Double-sided formula</p>
+          <p class="formula-card__expr">floor(N / 2) &times; 5 + (N mod 2) &times; 3</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th scope="col">Pages (N)</th>
+              <th scope="col" class="num">Single-sided</th>
+              <th scope="col" class="num">Double-sided</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              examples.map((row) => (
+                <tr>
+                  <td>{row.pages}</td>
+                  <td class="num">{formatInrRate(row.single)}</td>
+                  <td class="num">{formatInrRate(row.duplex)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--bordered" aria-label="Pricing policies and details">
     <div class="container--narrow pricing-details">
       <div class="pricing-detail">
         <h2 class="pricing-detail__title">How printing charges are calculated</h2>
         <p class="prose-muted">
-          The printing cost is determined by the selected documents, page selection, number of
-          copies, printing sides and applicable printing preferences.
+          The total payable amount is calculated based on document selection, number of copies,
+          single-sided or double-sided printing, and pages-per-sheet preferences.
         </p>
         <p class="prose-muted">
-          Customers can review their estimated printing charges before placing an order. The
-          final payable amount is displayed on the XeroxGo kiosk before completing payment.
+          Uploading documents does not require payment. The backend-calculated amount is
+          authoritative, and the exact payable amount is displayed at the physical kiosk before
+          payment.
         </p>
       </div>
 
       <div class="pricing-detail">
-        <h2 class="pricing-detail__title">Payment</h2>
+        <h2 class="pricing-detail__title">Payment &amp; receipts</h2>
         <p class="prose-muted">
-          Payments are completed digitally through {BUSINESS_CONFIG.payments.method} using{' '}
-          {BUSINESS_CONFIG.payments.provider} at the physical XeroxGo kiosk. Printing begins
-          only after successful payment verification.
+          Payments are designed to be completed digitally via a{' '}
+          {BUSINESS_CONFIG.payments.method} code powered by {BUSINESS_CONFIG.payments.provider}{' '}
+          (registered merchant: <strong>{BUSINESS_CONFIG.razorpayRegisteredBusinessName}</strong>)
+          at the physical XeroxGo kiosk. Printing begins only after successful payment
+          verification, and customers receive a {BUSINESS_CONFIG.payments.receiptMethod.toLowerCase()}.
         </p>
       </div>
 
       <div class="pricing-detail">
         <h2 class="pricing-detail__title">Service delivery</h2>
         <p class="prose-muted">
-          Printed documents are collected directly from the selected XeroxGo kiosk. Physical
-          shipping or home delivery is not provided.
+          Printed documents are collected directly from the selected XeroxGo kiosk. Home
+          delivery and shipping are not offered.
         </p>
         <p class="prose-muted">
           Actual printing time depends on document size, print settings and machine
           availability.
+        </p>
+      </div>
+
+      <div class="pricing-detail">
+        <h2 class="pricing-detail__title">Tax status</h2>
+        <p class="prose-muted">
+          The proprietor ({BUSINESS_CONFIG.legalMerchantName}) is currently not registered under
+          GST. No GSTIN is issued and no separate GST is charged on printing orders.
         </p>
       </div>
 
@@ -166,16 +244,96 @@ import { BUSINESS_CONFIG, formatInrRate } from '../config/business';
     font-size: var(--text-base);
     line-height: 1.5;
     color: var(--color-text-secondary);
-    max-width: 34ch;
+    max-width: 36ch;
   }
 
   .rate-block--dark .rate-block__desc {
     color: var(--color-text-inverse-muted);
   }
 
+  .pricing-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem 2rem;
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .pricing-meta-item strong {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+
   .pricing-cta {
     display: flex;
     justify-content: flex-start;
+  }
+
+  .formula-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 600px) {
+    .formula-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .formula-card {
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-page);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  .formula-card__label {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+  }
+
+  .formula-card__expr {
+    margin-top: 0.35rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: var(--text-sm);
+    color: var(--color-text-primary);
+  }
+
+  .table-wrap {
+    margin-top: 0.75rem;
+    overflow-x: auto;
+  }
+
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-base);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .price-table th,
+  .price-table td {
+    padding: 0.875rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-border-subtle);
+  }
+
+  .price-table th {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+    border-bottom-color: var(--color-border-default);
+  }
+
+  .price-table .num {
+    text-align: right;
   }
 
   .pricing-details {
